@@ -1,5 +1,5 @@
 import Image from "next/image";
-import FounderPotraite from "@/public/images/Founder_Gmax.png";
+import Founder from "@/public/images/founder-gmax.png";
 import CmoPotraite from "@/public/images/CMO.png";
 import FemaleBoss from "@/public/images/female_bos.png";
 
@@ -23,7 +23,7 @@ export default function TeamSection() {
           <div className="group">
             <div className="relative mb-6 aspect-[4/5] overflow-hidden bg-surface-container">
               <Image
-                src={FounderPotraite}
+                src={Founder}
                 alt="founder"
                 className="h-full w-full object-cover grayscale transition-all duration-700 group-hover:grayscale-0"
               />
