@@ -47,8 +47,9 @@ export default function WorkingPhilosophy() {
               AI Visibility
             </h4>
             <p className="text-sm text-on-surface-variant">
-              ChatGPT, Perplexity, and Gemini are where 40% of searches now
-              happen.
+              ChatGPT, Perplexity, and AI Overviews are part of how customers
+              find brands now. We build for them as standard, not as an
+              extra.
             </p>
           </div>
 
@@ -58,11 +59,12 @@ export default function WorkingPhilosophy() {
               04
             </span>
             <h4 className="mb-4 text-lg font-bold uppercase tracking-widest">
-              90-Day Results
+              Sign-Off First
             </h4>
             <p className="text-sm text-on-surface-variant">
-              First rankings in 6 weeks. Measurable ROI you can track from day
-              one.
+              Every stage has acceptance criteria agreed in writing before it
+              starts. Our fee is due only after you sign that stage off as
+              satisfied.
             </p>
           </div>
         </div>

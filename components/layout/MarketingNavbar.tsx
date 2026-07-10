@@ -59,10 +59,10 @@ const Navbar = () => {
               Services
             </Link>
             <Link
-              href="/case-studies"
+              href="/guarantee"
               className="text-on-surface hover:text-primary"
             >
-              Case Studies
+              Guarantee
             </Link>
             <Link
               href="/insights"

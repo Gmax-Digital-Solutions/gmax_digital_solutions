@@ -1,4 +1,3 @@
-// components/FAQSection.tsx
 "use client";
 
 import { RevealOnScroll } from "../animations";
@@ -11,44 +10,34 @@ type FAQItem = {
 
 const faqs: FAQItem[] = [
   {
-    question: "When is the right time to seek strategic digital guidance?",
+    question: "What exactly do I pay during the build?",
     answer:
-      "Typically, businesses seek our guidance when internal growth plateaus or when entering a new market phase. If your digital efforts feel fragmented or if you're making decisions based on guesswork rather than architecture, it's time for a strategic reset.",
+      "Operational costs only — hosting, tools, third-party subscriptions, and specialist delivery partners where a stage needs them. Every line is shown to you at cost, passed through transparently, and collected monthly in advance. None of it is our fee.",
   },
   {
-    question: "Do you work with early-stage businesses?",
+    question: "When do you actually get paid?",
     answer:
-      'Yes, provided there is a clear product-market fit or a foundational business model. We specialize in building the "Growth Infrastructure" for companies that are ready to scale professionally rather than just experiment.',
+      "Per stage, after you sign that stage off as satisfied against the acceptance criteria we agreed in writing before the stage began. A signed stage is a closed stage. If you're never satisfied with a stage and two revision rounds can't fix it, that stage's fee is never owed.",
   },
   {
-    question: "Is every engagement execution-heavy?",
+    question: 'What counts as "satisfied"? Isn\'t that vague?',
     answer:
-      "No. Some clients engage us purely for high-level advisory and roadmap architecture, while others require full-funnel execution. We tailor the intensity of implementation to your internal team's capabilities.",
+      "It would be, if we left it as a feeling. We don't. Before each stage starts, we agree in writing what done looks like — specific deliverables, not vibes. You judge the stage against that document. That protects you from us, and us from moving goalposts. Both protections are the point.",
   },
   {
-    question: "What usually changes first in a strategic review?",
+    question: "What's the catch?",
     answer:
-      "The first shift is often narrative and measurement. We usually find that businesses are either telling the wrong story to the right audience or tracking metrics that don't actually correlate to profit. We tighten the positioning first.",
+      "The catch is the application. We can only carry this level of risk on projects we're confident about, so we're selective, and we'll tell you no if we don't believe we can win for you. If that filter feels unusual — good. It's the reason the guarantee can exist at all.",
   },
   {
-    question: "How do projects typically begin?",
+    question: "Do you guarantee rankings or revenue?",
     answer:
-      'Every engagement starts with a "Deep Audit" phase—a 2-week period where we dissect your existing data, competitor landscape, and internal bottlenecks before proposing a single line of code or creative.',
+      "No, and be suspicious of anyone who does — nobody controls Google's or ChatGPT's behaviour, and promising otherwise is exactly the kind of fiction this industry needs less of. We guarantee the work: agreed deliverables, executed properly, to your written satisfaction, or unpaid.",
   },
   {
-    question: "Do you focus only on websites?",
+    question: "You're a new agency. Why should I trust you?",
     answer:
-      "Websites are just the storefront. We design the entire ecosystem: customer acquisition loops, retention automation, CRM integration, and performance marketing strategies that feed into the site.",
-  },
-  {
-    question: "Can a business engage before launch?",
-    answer:
-      'Absolutely. Engaging before launch is often the most cost-effective path, as it prevents "technical debt" and branding misalignments that are expensive to fix later. We help build the launchpad.',
-  },
-  {
-    question: "What if growth has already started but results feel weak?",
-    answer:
-      'This is the "Scaling Plateau." It usually indicates that the initial tactics that got you to $1M won\'t get you to $10M. We audit the friction points and optimize the conversion flow to restore efficiency.',
+      "Don't trust us. Trust the terms. Every established agency asks you to trust their past; we ask you to read one page of terms where every risk sits on our side of the table. When we have client results worth showing, they'll be on this site with real names and permission. Until then, the terms are the proof.",
   },
 ];
 
@@ -60,35 +49,43 @@ const FAQSection: React.FC = () => {
   };
 
   return (
-    <section className="bg-surface-container-low py-24 text-on-surface-variant">
-      <div className="max-w-4xl mx-auto px-8 space-y-4">
-        {faqs.map((faq, index) => (
-          <RevealOnScroll
-            key={index}
-            className="group bg-surface-container-lowest p-8 rounded-lg editorial-shadow transition-all hover:bg-white"
-          >
-            <div
-              className="flex justify-between items-center cursor-pointer"
-              onClick={() => toggleFAQ(index)}
+    <section
+      id="faq-list"
+      className="bg-surface-container-low py-24 text-on-surface-variant"
+    >
+      <div className="max-w-4xl mx-auto px-8">
+        <h2 className="text-3xl md:text-4xl font-black text-on-background mb-12">
+          The questions everyone asks. Answered straight.
+        </h2>
+        <div className="space-y-4">
+          {faqs.map((faq, index) => (
+            <RevealOnScroll
+              key={index}
+              className="group bg-surface-container-lowest p-8 rounded-lg editorial-shadow transition-all hover:bg-white"
             >
-              <h3 className="text-xl font-bold tracking-tight">
-                {faq.question}
-              </h3>
-              <span
-                className={`material-symbols-outlined text-primary-container transition-transform ${
-                  openIndex === index ? "rotate-180" : ""
-                }`}
+              <div
+                className="flex justify-between items-center cursor-pointer"
+                onClick={() => toggleFAQ(index)}
               >
-                expand_more
-              </span>
-            </div>
-            {openIndex === index && (
-              <div className="mt-4 text-on-surface-variant leading-relaxed">
-                {faq.answer}
+                <h3 className="text-xl font-bold tracking-tight">
+                  {faq.question}
+                </h3>
+                <span
+                  className={`material-symbols-outlined text-primary-container transition-transform ${
+                    openIndex === index ? "rotate-180" : ""
+                  }`}
+                >
+                  expand_more
+                </span>
               </div>
-            )}
-          </RevealOnScroll>
-        ))}
+              {openIndex === index && (
+                <div className="mt-4 text-on-surface-variant leading-relaxed">
+                  {faq.answer}
+                </div>
+              )}
+            </RevealOnScroll>
+          ))}
+        </div>
       </div>
     </section>
   );

@@ -1,7 +1,13 @@
+import type { Metadata } from "next";
 import Footer from "@/components/sections/Footer";
 import Image from "next/image";
 import London from "@/public/images/london.jpg";
 import CTABanner from "@/components/sections/CTABanner";
+
+export const metadata: Metadata = {
+  title: "Locations",
+  description: "Gmax Digital is based in London, working with UK e-commerce brands.",
+};
 
 export default function GlobalLocationsPage() {
   return (
@@ -68,8 +74,8 @@ export default function GlobalLocationsPage() {
 
               <div className="space-y-6 text-on-surface-variant leading-relaxed">
                 <p className="text-base md:text-xl italic font-light">
-                  "Our strategic positioning hub, connecting us to global
-                  markets and enterprise ecosystems."
+                  "Our base for working with UK e-commerce brands, wherever
+                  they sell."
                 </p>
 
                 <div className="bg-surface-container-low p-6 border border-outline-variant/30">

@@ -1,19 +1,22 @@
+import type { Metadata } from "next";
 import CTABanner from "@/components/sections/CTABanner";
 import Footer from "@/components/sections/Footer";
-import ServiceOfferings from "@/components/services/ServiceOfferings";
 import ServiceHero from "@/components/services/ServiceHero";
-import ServiceProcess from "@/components/services/ServiceProcess";
-import EngagementModels from "@/components/services/EngagementModels";
-import Outcomes from "@/components/services/Outcomes";
+import ProcessSection from "@/components/sections/ProcessSection";
+import OneEngagementModel from "@/components/services/OneEngagementModel";
+
+export const metadata: Metadata = {
+  title: "Services | Gmax Digital",
+  description:
+    "Web design, SEO + AEO, advertising, CRO, and email marketing for UK e-commerce brands — delivered through 7 stages, each signed off before we invoice.",
+};
 
 const page = () => {
   return (
     <main>
       <ServiceHero />
-      <ServiceOfferings />
-      <ServiceProcess />
-      <EngagementModels />
-      <Outcomes />
+      <ProcessSection />
+      <OneEngagementModel />
       <CTABanner />
       <Footer />
     </main>

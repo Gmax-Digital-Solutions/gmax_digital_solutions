@@ -17,7 +17,7 @@ const columns: FooterColumn[] = [
     heading: "Quick Links",
     links: [
       { label: "Our Services", href: "/services" },
-      { label: "Case Studies", href: "/case-studies" },
+      { label: "Guarantee", href: "/guarantee" },
       { label: "Get Your Audit", href: "/contact" },
     ],
   },
@@ -88,8 +88,7 @@ export default function Footer() {
             Gmax Digital
           </div>
           <p className="text-zinc-500 text-xs font-medium uppercase tracking-[0.05em] leading-relaxed">
-            Architectural Solutions for Small Business. Optimizing for the next
-            generation of truth-seekers.
+            The agency that gets paid last.
           </p>
         </div>
 
@@ -113,7 +112,7 @@ export default function Footer() {
       {/* Bottom bar */}
       <div className="max-w-7xl mx-auto px-8 mt-16 pt-8 border-t border-zinc-800">
         <p className="text-zinc-600 text-[10px] uppercase tracking-widest">
-          © 2024 Gmax Digital. Architectural Solutions for Small Business.
+          © 2026 Gmax Digital. The agency that gets paid last.
         </p>
       </div>
     </footer>

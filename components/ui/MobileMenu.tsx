@@ -12,8 +12,8 @@ type MobileMenuProps = {
 
 const primaryLinks = [
   { name: "Home", link: "/" },
+  { name: "Guarantee", link: "/guarantee" },
   { name: "Insights", link: "/insights" },
-  { name: "Case Studies", link: "/case-studies" },
   { name: "About", link: "/about" },
   { name: "Contact", link: "/contact" },
   { name: "FAQ", link: "/faq" },
@@ -21,7 +21,6 @@ const primaryLinks = [
 
 const secondaryLinks = [
   { name: "Services", link: "/services" },
-  { name: "Testimonials", link: "/#testimonials" },
   { name: "Newsletter", link: "/#newsletter" },
 ];
 

@@ -30,13 +30,13 @@ export default function WhyChooseUs() {
             </div>
 
             <h3 className="mb-4 text-2xl font-bold text-white">
-              Google + AI Visibility
+              Built for Google and AI search
             </h3>
 
             <p className="leading-relaxed text-white/60">
-              We don't just get you ranking on Google. We ensure you appear in
-              ChatGPT, Perplexity, and Gemini where 40% of e-commerce searches
-              now happen.
+              Every site we build is optimised for Google and for AI search —
+              ChatGPT, Perplexity, AI Overviews — as standard. Not an
+              upsell. Just how we build.
             </p>
           </div>
 
@@ -47,12 +47,13 @@ export default function WhyChooseUs() {
             </div>
 
             <h3 className="mb-4 text-2xl font-bold text-white">
-              E-Commerce Focus
+              E-commerce only
             </h3>
 
             <p className="leading-relaxed text-white/60">
-              We specialize in brands doing 500K-10M/year. Not agencies that try
-              everything. Specialists who know the e-commerce market inside out.
+              We work with UK product brands — beauty & skincare, fashion &
+              apparel, pet products, home & living. Not SaaS. Not
+              "enterprise."
             </p>
           </div>
 
@@ -63,13 +64,13 @@ export default function WhyChooseUs() {
             </div>
 
             <h3 className="mb-4 text-2xl font-bold text-white">
-              Measurable Results in 90 Days
+              You judge the work, not us
             </h3>
 
             <p className="leading-relaxed text-white/60">
-              First rankings in 6 weeks. AI visibility in 8. We don't do
-              long-term speculation. You get real revenue gains you can measure
-              immediately.
+              Every stage has written acceptance criteria agreed before it
+              starts. You decide if it's done. If it isn't, we fix it — and
+              if we can't, you don't pay for it.
             </p>
           </div>
         </div>

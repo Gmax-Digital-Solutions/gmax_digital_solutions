@@ -22,7 +22,7 @@ const MobileMenu = () => {
             Case Studies
           </Link>
           <Link
-            href="/case-studies"
+            href="/admin/case-studies"
             className="text-on-surface hover:text-primary"
           >
             messages

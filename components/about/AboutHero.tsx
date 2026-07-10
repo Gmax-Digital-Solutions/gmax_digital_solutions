@@ -43,36 +43,46 @@ export default function AboutHero() {
           </span>
 
           <h1 className="mb-8 text-6xl font-bold tracking-tighter leading-[1.05] text-on-background md:text-7xl">
-            We help e-commerce brands{" "}
-            <span className="italic text-primary">
-              get found on Google and AI.
-            </span>
+            We're not hiding <span className="italic text-primary">that we're new.</span>
           </h1>
 
           <p className="mb-12 max-w-2xl text-xl leading-relaxed text-on-surface-variant md:text-2xl">
-            Paid ads are expensive. Organic visibility is forever. We combine
-            SEO and Answer Engine Optimisation to reduce your ad spend while
-            increasing your real revenue.
+            Gmax Digital is a founding-stage agency for UK e-commerce brands.
+            No decade of case studies, no wall of clients. What we have
+            instead: a guarantee that puts the risk on us, not you.
           </p>
 
-          <Link
-            href="https://calendly.com/hello-gmaxdigitals/strategic-discovery-call"
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() =>
-              trackEvent("discovery_btn_clicked", {
-                location: "cta_section",
-                source: "cta_section",
-                label: "Book Strategy Call",
-              })
-            }
-            className="group inline-flex items-center rounded-lg bg-primary-container px-8 py-4 text-lg font-bold text-white transition-all hover:scale-[1.02]"
-          >
-            Get Your Free AI Search Visibility Audit
-            <span className="ml-2 transition-transform group-hover:translate-x-1">
-              →
-            </span>
-          </Link>
+          <div className="flex flex-wrap gap-4">
+            <Link
+              href="/guarantee"
+              onClick={() =>
+                trackEvent("guarantee_btn_clicked", {
+                  location: "about_hero",
+                  source: "about_page",
+                  label: "See the guarantee",
+                })
+              }
+              className="group inline-flex items-center rounded-lg bg-primary-container px-8 py-4 text-lg font-bold text-white transition-all hover:scale-[1.02]"
+            >
+              See how the guarantee works
+              <span className="ml-2 transition-transform group-hover:translate-x-1">
+                →
+              </span>
+            </Link>
+            <Link
+              href="/audit"
+              onClick={() =>
+                trackEvent("audit_btn_clicked", {
+                  location: "about_hero",
+                  source: "about_page",
+                  label: "Free audit",
+                })
+              }
+              className="inline-flex items-center rounded-lg border-2 border-on-background px-8 py-4 text-lg font-bold text-on-background transition-all hover:bg-on-background hover:text-white"
+            >
+              Get a free site audit
+            </Link>
+          </div>
         </div>
         <div className="relative hidden lg:block aspect-square w-full rounded-2xl overflow-hidden border-8 border-white shadow-2xl">
           <div className="aspect-square bg-surface-container rounded-full relative overflow-hidden flex items-center justify-center">

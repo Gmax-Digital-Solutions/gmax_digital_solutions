@@ -1,18 +1,21 @@
-import FAQCTA from "@/components/faq/FaqCta";
+import type { Metadata } from "next";
 import FaqHero from "@/components/faq/FaqHero";
 import FaqList from "@/components/faq/FaqList";
-import FAQQuote from "@/components/faq/FaqQuote";
-import FAQVisual from "@/components/faq/FaqVisual";
+import FinalCta from "@/components/sections/FinalCta";
 import Footer from "@/components/sections/Footer";
+
+export const metadata: Metadata = {
+  title: "FAQ | Gmax Digital",
+  description:
+    "Straight answers about how the Outrageous Guarantee works, what you pay, and when we get paid.",
+};
 
 const page = () => {
   return (
     <main>
       <FaqHero />
       <FaqList />
-      <FAQQuote />
-      <FAQCTA />
-      <FAQVisual />
+      <FinalCta />
       <Footer />
     </main>
   );

@@ -46,14 +46,13 @@ export default function LoginPage() {
             </div>
 
             <h1 className="text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-tight mb-6">
-              Small Businesses.
+              The agency that
               <br />
-              <span className="text-primary-container">Big Solutions.</span>
+              <span className="text-primary-container">gets paid last.</span>
             </h1>
 
             <p className="text-on-surface-variant text-lg leading-relaxed max-w-sm opacity-80">
-              Strategic authority and editorial precision for the modern digital
-              marketplace.
+              Admin access for Gmax Digital.
             </p>
           </div>
         </section>

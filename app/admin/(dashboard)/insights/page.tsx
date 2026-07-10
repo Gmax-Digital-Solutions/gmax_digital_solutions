@@ -15,8 +15,7 @@ export default function InsightsPage() {
             </h1>
 
             <p className="text-on-surface-variant max-w-md mt-4 text-lg leading-relaxed">
-              High-impact analytics decoded to bridge the gap between small
-              business data and enterprise-level solutions.
+              Manage insight articles published on the Gmax Digital blog.
             </p>
           </div>
 

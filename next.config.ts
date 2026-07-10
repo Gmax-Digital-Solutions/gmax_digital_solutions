@@ -5,6 +5,21 @@ const nextConfig: NextConfig = {
     ignoreBuildErrors: true,
   },
 
+  async redirects() {
+    return [
+      {
+        source: "/case-studies",
+        destination: "/guarantee",
+        permanent: true,
+      },
+      {
+        source: "/case-studies/:slug*",
+        destination: "/guarantee",
+        permanent: true,
+      },
+    ];
+  },
+
   images: {
     remotePatterns: [
       {

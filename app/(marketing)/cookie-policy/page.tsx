@@ -1,5 +1,11 @@
+import type { Metadata } from "next";
 import CTABanner from "@/components/sections/CTABanner";
 import Footer from "@/components/sections/Footer";
+
+export const metadata: Metadata = {
+  title: "Cookie Policy",
+  description: "How Gmax Digital uses cookies on gmaxdigitals.com.",
+};
 
 export default function CookiePolicyPage() {
   return (

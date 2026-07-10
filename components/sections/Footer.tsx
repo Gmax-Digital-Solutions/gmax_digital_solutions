@@ -38,6 +38,12 @@ const Footer = () => {
             </a>
             <a
               className="text-white/60 hover:text-white transition-all text-sm"
+              href="guarantee"
+            >
+              Guarantee
+            </a>
+            <a
+              className="text-white/60 hover:text-white transition-all text-sm"
               href="contact"
             >
               Contact
@@ -61,6 +67,7 @@ const Footer = () => {
             </a>
           </div>
         </div>
+        <div id="newsletter">
         <BorderGlow
           edgeSensitivity={30}
           glowColor="40 80 80"
@@ -121,10 +128,11 @@ const Footer = () => {
             </button>
           </form>
         </BorderGlow>
+        </div>
       </div>
       <div className="border-t border-white/5 px-8 py-8 max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
         <div className="text-white/40 text-xs">
-          © 2026 Gmax Digital. Small Businesses. Big Solutions.
+          © 2026 Gmax Digital. The agency that gets paid last.
         </div>
         <div className="flex gap-6">
           <a

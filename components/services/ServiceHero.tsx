@@ -49,24 +49,23 @@ export default function ServicesHero() {
           </h1>
 
           <p className="mb-10 max-w-xl text-xl leading-relaxed text-on-surface-variant">
-            If we do not improve your organic keyword rankings for at least 7 of
-            your target 10 keywords within 90 days, we will work for free until
-            we do. We track everything in a live dashboard you can see at any
-            time.
+            Every project runs through 7 stages, each with written
+            acceptance criteria you sign off before we invoice for it. If we
+            can't get a stage right, that stage costs you nothing.
           </p>
 
           <div className="flex flex-wrap gap-4">
             <Link
-              href="contact#proposal"
+              href="/guarantee"
               onClick={() =>
-                trackEvent("proposal_requested_btn", {
+                trackEvent("guarantee_btn_clicked", {
                   location: "service_hero",
-                  label: "audit_btn",
+                  label: "see_guarantee",
                 })
               }
               className="rounded-lg bg-primary px-8 py-4 text-lg font-bold text-on-secondary transition-all duration-300 hover:opacity-90 active:scale-95"
             >
-              Get Your Free AI Search Visibility Audit
+              See how the guarantee works
             </Link>
           </div>
         </div>
@@ -88,13 +87,13 @@ export default function ServicesHero() {
             <div className="mb-4 flex items-center gap-2">
               <BadgeCheck className="h-5 w-5 text-primary" />
               <span className="text-sm font-bold uppercase tracking-wider text-on-surface">
-                90 Day Results
+                The Guarantee
               </span>
             </div>
 
             <p className="text-sm text-on-surface-variant">
-              First rankings in 6 weeks. AI visibility in 8. Measurable revenue
-              growth guaranteed.
+              You pay operational costs only until you sign off. Our fee
+              waits until you're satisfied.
             </p>
           </div>
         </div>

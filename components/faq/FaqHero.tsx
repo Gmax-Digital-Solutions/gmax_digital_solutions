@@ -8,11 +8,11 @@ export default function FaqHero() {
           FAQ
         </span>
         <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold leading-tight tracking-tight text-on-background">
-          Questions businesses often ask before moving forward
+          The questions everyone asks. Answered straight.
         </h1>
         <p className="text-lg md:text-xl leading-relaxed text-on-surface-variant max-w-2xl">
-          Strategic work usually begins with clarity, and these answers help
-          explain how engagements are approached.
+          Straight answers about how the guarantee works, what you pay, and
+          when.
         </p>
         <a
           href="#faq-list"

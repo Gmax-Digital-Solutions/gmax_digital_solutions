@@ -38,13 +38,14 @@ export default function OurPerspective() {
 
             <div className="border-l-4 border-primary pl-10">
               <h4 className="mb-4 text-3xl font-bold">
-                90 days is enough to move the needle.
+                Rankings don't happen on our schedule.
               </h4>
 
               <p className="text-lg text-on-surface-variant">
-                First-page Google rankings and AI visibility happen faster than
-                most agencies claim. The issue is doing it right, not that it
-                takes time.
+                We won't promise you a date Google and ChatGPT don't
+                control. What we'll promise is written acceptance criteria
+                for every stage, agreed before we start, and a fee that
+                waits until you've signed off that stage as satisfied.
               </p>
             </div>
 
