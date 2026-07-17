@@ -15,7 +15,7 @@ const sections = [
   },
   {
     heading: "How our fee actually works",
-    body: "Your project moves through seven stages: Planning, R&D, Web Development, Advertising, SEO + AEO, CRO, and Email Marketing. Before each stage begins, we agree acceptance criteria in writing — the specific deliverables that stage must produce. When the stage is delivered, you judge it against that document. Satisfied? You sign it off — and that stage's share of the fee is locked in. In practice, you pay at two points only: 40% of the fee when the Web Development stage is signed off, and the remaining 60% at final delivery, after the last stage is signed off. Until that first gate, you have paid nothing of our fee at all. Not satisfied? We fix it — each stage includes up to two revision rounds against the written criteria.",
+    body: "Your project moves through seven stages: Planning, R&D, Web Development, Advertising, SEO + AEO, CRO, and Email Marketing. Before each stage begins, we agree acceptance criteria in writing — the specific deliverables that stage must produce. When the stage is delivered, you judge it against that document. Satisfied? You sign it off — and that stage's share of the fee is locked in. In practice, you pay at two points only: 40% of the fee when the Web Development stage is signed off, and the remaining 60% at final delivery, after the last stage is signed off. Until that first gate, you have paid nothing of our fee at all. Not satisfied? We fix it — each stage includes up to two revision rounds against the written criteria. Requests beyond those rounds, or outside the agreed scope, are new scope — quoted separately before any work on them starts. “Fix it until you're satisfied” means fixing the agreed thing properly; it was never “redesign a moving target forever,” and honest terms say so out loud.",
   },
   {
     heading: "If we can't fix it",
@@ -23,7 +23,7 @@ const sections = [
   },
   {
     heading: "The two rules that protect both of us",
-    body: "First, the feedback window: you have ten business days after a stage is delivered to respond. Silence past that point counts as acceptance — because a project frozen by an unanswered email helps nobody. Second, closed means closed: a signed-off stage can't be reopened later as \"unsatisfied.\" The guarantee applies with full force to the stage on the table, not to stages already approved. You're protected from us coasting; we're protected from moving goalposts. Both protections are deliberate.",
+    body: "First, the feedback window: you have ten business days after a stage is delivered to respond. Silence past that point counts as acceptance — because a project frozen by an unanswered email helps nobody. We'll remind you before the window closes — silence should be a choice, not an accident. Second, closed means closed: a signed-off stage can't be reopened later as \"unsatisfied.\" The guarantee applies with full force to the stage on the table, not to stages already approved. You're protected from us coasting; we're protected from moving goalposts. Both protections are deliberate.",
   },
   {
     heading: "What we don't guarantee",
