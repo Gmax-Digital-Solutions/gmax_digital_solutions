@@ -15,8 +15,9 @@ const Footer = () => {
             Gmax Digital
           </div>
           <p className="text-white/40 max-w-xs text-sm font-inter leading-relaxed">
-            Marketing for e-commerce brands. We help brands get found on Google
-            and AI search with measurable results.
+            The e-commerce agency that gets paid last. Web builds, CRO, and
+            search visibility for UK brands — you pay our fee when you're
+            satisfied, not before.
           </p>
         </div>
         <div className="grid grid-cols-2 md:grid-cols-2 lg:mt-8 gap-8 lg:gap-12">

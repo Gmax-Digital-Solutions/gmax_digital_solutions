@@ -27,14 +27,14 @@ const FeaturedInsights = ({ insights }: Props) => {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="max-w-2xl">
             <span className="text-xs font-bold uppercase tracking-[0.2em] text-secondary mb-4 block">
-              Strategic Architecture
+              From the journal
             </span>
             <h1 className="text-4xl md:text-6xl font-black tracking-tighter text-on-surface leading-none">
               Featured <span className="text-primary-container">Insights</span>
             </h1>
             <p className="mt-4 md:mt-6 text-lg md:text-xl text-on-surface-variant font-light leading-relaxed">
-              Precision-engineered strategies for small businesses ready to
-              operate at enterprise scale.
+              Field notes for UK e-commerce founders — what's working, what's
+              leaking, and what the industry won't say out loud.
             </p>
           </div>
 
