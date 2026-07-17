@@ -17,6 +17,11 @@ const nextConfig: NextConfig = {
         destination: "/guarantee",
         permanent: true,
       },
+      {
+        source: "/global-locations",
+        destination: "/",
+        permanent: true,
+      },
     ];
   },
 

@@ -8,7 +8,7 @@ const rows = [
   },
   {
     number: "2",
-    text: "Our fee is due per stage, only after you've signed that stage off as satisfied — against acceptance criteria we both agreed in writing before the stage began.",
+    text: "Our fee is due per stage, only after you've signed that stage off as satisfied — against acceptance criteria we both agreed in writing before the stage began. In practice: 40% at Web Development sign-off, 60% at final delivery.",
   },
   {
     number: "3",

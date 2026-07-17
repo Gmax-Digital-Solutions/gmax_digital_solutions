@@ -9,6 +9,13 @@ export const metadata: Metadata = {
   title: "Contact",
   description:
     "Apply to work with Gmax Digital, or get a free AI Search Visibility Audit for your UK e-commerce store.",
+  openGraph: {
+    title: "Contact | Gmax Digital",
+    description:
+      "Apply to work with Gmax Digital, or get a free AI Search Visibility Audit for your UK e-commerce store.",
+    url: "https://gmaxdigitals.com/contact",
+    images: [{ url: "/og-image.png", width: 1200, height: 630 }],
+  },
 };
 
 const page = () => {

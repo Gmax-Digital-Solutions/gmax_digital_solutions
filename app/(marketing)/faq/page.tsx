@@ -5,9 +5,16 @@ import FinalCta from "@/components/sections/FinalCta";
 import Footer from "@/components/sections/Footer";
 
 export const metadata: Metadata = {
-  title: "FAQ | Gmax Digital",
+  title: "FAQ",
   description:
     "Straight answers about how the Outrageous Guarantee works, what you pay, and when we get paid.",
+  openGraph: {
+    title: "FAQ | Gmax Digital",
+    description:
+      "Straight answers about how the Outrageous Guarantee works, what you pay, and when we get paid.",
+    url: "https://gmaxdigitals.com/faq",
+    images: [{ url: "/og-image.png", width: 1200, height: 630 }],
+  },
 };
 
 const page = () => {

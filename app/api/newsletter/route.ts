@@ -7,7 +7,7 @@ import { identifyServerUser } from "@/lib/analytics/posthog-server";
 const resend = new Resend(process.env.NEXT_PUBLIC_RESEND_KEY);
 
 const PLAYBOOK_URL =
-  "https://gmaxdigitals.com/ecommerce_ai_visibility_playbook.pdf"; // update if needed
+  "https://gmaxdigitals.com/downloads/gmax-15-point-teardown.pdf"; // update if needed
 
 export async function POST(req: Request) {
   try {
@@ -43,12 +43,12 @@ export async function POST(req: Request) {
     }
 
     // =========================
-    // 1. SEND PLAYBOOK EMAIL
+    // 1. SEND TEARDOWN EMAIL
     // =========================
     await resend.emails.send({
       from: "Gmax Digital <hello@gmaxdigitals.com>",
       to: [email],
-      subject: "Your E-Commerce AI Search Visibility Playbook is ready",
+      subject: "Your 15-Point Self-Teardown is ready",
       html: getEmailTemplate({ first_name, playbookUrl: PLAYBOOK_URL }),
     });
 
@@ -103,7 +103,7 @@ const getEmailTemplate = ({
 
       <!-- Headline -->
       <h1 style="font-size:28px;line-height:1.2;margin-bottom:20px;">
-        Your E-Commerce AI Search Visibility Playbook is ready.
+        Your 15-Point Self-Teardown is ready.
       </h1>
 
       <!-- Body -->
@@ -112,12 +112,12 @@ const getEmailTemplate = ({
         <br/><br/>
         You're in.
         <br/><br/>
-        This guide reveals how to get your e-commerce brand found on Google and AI search engines—and reduce reliance on paid ads.
+        Twenty minutes on your phone shows you exactly where your site is leaking the sales your traffic should be producing.
       </p>
 
       <!-- CTA -->
       <div style="margin:32px 0;">
-        <a href="${playbookUrl}" 
+        <a href="${playbookUrl}"
            style="
              background:#585DE1;
              color:#ffffff;
@@ -127,7 +127,7 @@ const getEmailTemplate = ({
              font-weight:600;
              display:inline-block;
            ">
-          Download the Playbook
+          Download the Teardown
         </a>
       </div>
 

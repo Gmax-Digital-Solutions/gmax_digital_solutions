@@ -1,7 +1,19 @@
-"use client";
-
+import type { Metadata } from "next";
 import CTABanner from "@/components/sections/CTABanner";
 import Footer from "@/components/sections/Footer";
+
+export const metadata: Metadata = {
+  title: "Privacy Policy",
+  description:
+    "How Gmax Digital collects, uses, and protects your data on gmaxdigitals.com.",
+  openGraph: {
+    title: "Privacy Policy | Gmax Digital",
+    description:
+      "How Gmax Digital collects, uses, and protects your data on gmaxdigitals.com.",
+    url: "https://gmaxdigitals.com/privacy-policy",
+    images: [{ url: "/og-image.png", width: 1200, height: 630 }],
+  },
+};
 
 export default function PrivacyPolicy() {
   return (

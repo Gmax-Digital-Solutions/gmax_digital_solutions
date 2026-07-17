@@ -15,8 +15,9 @@ const Footer = () => {
             Gmax Digital
           </div>
           <p className="text-white/40 max-w-xs text-sm font-inter leading-relaxed">
-            Marketing for e-commerce brands. We help brands get found on Google
-            and AI search with measurable results.
+            The e-commerce agency that gets paid last. Web builds, CRO, and
+            search visibility for UK brands — you pay our fee when you're
+            satisfied, not before.
           </p>
         </div>
         <div className="grid grid-cols-2 md:grid-cols-2 lg:mt-8 gap-8 lg:gap-12">
@@ -85,7 +86,7 @@ const Footer = () => {
             className="w-full max-w-sm px-8 py-12 rounded-xl"
           >
             <h3 className="text-xl font-black text-white mb-3">
-              Get our free playbook for e-commerce marketing.
+              Find where your site leaks sales.
             </h3>
             {submitted && (
               <div className="text-green-800 px-4 py-3 rounded mb-4">
@@ -98,8 +99,9 @@ const Footer = () => {
               </div>
             )}
             <p className="text-white/70 text-sm leading-relaxed mb-6 font-inter">
-              Rank higher on Google. Appear in ChatGPT, Perplexity, and Gemini.
-              Reduce your ad spend. No spam.
+              Get the free 15-Point Self-Teardown: twenty minutes, your phone,
+              and an honest score. No spam — just the checklist and the
+              occasional idea worth your time.
             </p>
             <input
               type="text"
@@ -152,12 +154,6 @@ const Footer = () => {
             className="text-white/60 hover:text-white text-xs"
           >
             Cookie Policy
-          </a>
-          <a
-            href="global-locations"
-            className="text-white/60 hover:text-white text-xs"
-          >
-            Global Locations
           </a>
         </div>
       </div>

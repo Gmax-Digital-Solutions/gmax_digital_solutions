@@ -157,8 +157,9 @@ export async function generateMetadata({
     title: insight.title,
     description: insight.excerpt,
     openGraph: {
-      title: insight.title,
+      title: `${insight.title} | Gmax Digital`,
       description: insight.excerpt,
+      url: `https://gmaxdigitals.com/insights/${slug}`,
       images: [insight.hero_image],
     },
   };
