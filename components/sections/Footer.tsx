@@ -153,12 +153,6 @@ const Footer = () => {
           >
             Cookie Policy
           </a>
-          <a
-            href="global-locations"
-            className="text-white/60 hover:text-white text-xs"
-          >
-            Global Locations
-          </a>
         </div>
       </div>
     </footer>
