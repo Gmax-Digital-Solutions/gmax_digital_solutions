@@ -3,9 +3,16 @@ import Link from "next/link";
 import Footer from "@/components/sections/Footer";
 
 export const metadata: Metadata = {
-  title: "The Outrageous Guarantee | Gmax Digital",
+  title: "The Outrageous Guarantee",
   description:
     "You pay operational costs only during the build. Our fee is due per stage, only after you sign off satisfied. If we can't fix it, you owe us nothing.",
+  openGraph: {
+    title: "The Outrageous Guarantee | Gmax Digital",
+    description:
+      "You pay operational costs only during the build. Our fee is due per stage, only after you sign off satisfied. If we can't fix it, you owe us nothing.",
+    url: "https://gmaxdigitals.com/guarantee",
+    images: [{ url: "/og-image.png", width: 1200, height: 630 }],
+  },
 };
 
 const sections = [

@@ -13,6 +13,13 @@ export const metadata: Metadata = {
   title: "Insights",
   description:
     "Straight-talking insights on e-commerce SEO, AI search visibility, and CRO for UK brands.",
+  openGraph: {
+    title: "Insights | Gmax Digital",
+    description:
+      "Straight-talking insights on e-commerce SEO, AI search visibility, and CRO for UK brands.",
+    url: "https://gmaxdigitals.com/insights",
+    images: [{ url: "/og-image.png", width: 1200, height: 630 }],
+  },
 };
 
 export default async function page() {

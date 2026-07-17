@@ -5,6 +5,12 @@ import Footer from "@/components/sections/Footer";
 export const metadata: Metadata = {
   title: "Cookie Policy",
   description: "How Gmax Digital uses cookies on gmaxdigitals.com.",
+  openGraph: {
+    title: "Cookie Policy | Gmax Digital",
+    description: "How Gmax Digital uses cookies on gmaxdigitals.com.",
+    url: "https://gmaxdigitals.com/cookie-policy",
+    images: [{ url: "/og-image.png", width: 1200, height: 630 }],
+  },
 };
 
 export default function CookiePolicyPage() {
