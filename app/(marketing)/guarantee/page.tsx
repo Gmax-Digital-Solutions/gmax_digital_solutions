@@ -15,7 +15,7 @@ const sections = [
   },
   {
     heading: "How our fee actually works",
-    body: "Your project moves through seven stages: Planning, R&D, Web Development, Advertising, SEO + AEO, CRO, and Email Marketing. Before each stage begins, we agree acceptance criteria in writing — the specific deliverables that stage must produce. When the stage is delivered, you judge it against that document. Satisfied? You sign it off, and that stage's portion of the fee becomes due. Not satisfied? We fix it — each stage includes up to two revision rounds against the written criteria.",
+    body: "Your project moves through seven stages: Planning, R&D, Web Development, Advertising, SEO + AEO, CRO, and Email Marketing. Before each stage begins, we agree acceptance criteria in writing — the specific deliverables that stage must produce. When the stage is delivered, you judge it against that document. Satisfied? You sign it off — and that stage's share of the fee is locked in. In practice, you pay at two points only: 40% of the fee when the Web Development stage is signed off, and the remaining 60% at final delivery, after the last stage is signed off. Until that first gate, you have paid nothing of our fee at all. Not satisfied? We fix it — each stage includes up to two revision rounds against the written criteria.",
   },
   {
     heading: "If we can't fix it",
