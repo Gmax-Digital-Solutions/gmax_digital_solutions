@@ -21,6 +21,22 @@ const HonestySection = () => {
             rather show you nothing than show you fiction. You've seen
             enough fiction from this industry.
           </p>
+          <p>
+            So we built our proof instead. OCHRE is a complete demonstration
+            brand — a concept e-commerce build showing exactly the standard
+            we work to, from the editorial design to the conversion
+            decisions. Every pixel of it is ours, and every pixel of it is
+            labelled as the concept it is. See it at{" "}
+            <a
+              href="https://ochre-tawny.vercel.app"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-primary font-semibold hover:underline"
+            >
+              ochre-tawny.vercel.app
+            </a>
+            .
+          </p>
         </div>
       </div>
     </section>
