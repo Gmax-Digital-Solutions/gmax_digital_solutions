@@ -17,7 +17,7 @@ const faqs: FAQItem[] = [
   {
     question: "When do you actually get paid?",
     answer:
-      "Per stage, after you sign that stage off as satisfied against the acceptance criteria we agreed in writing before the stage began. A signed stage is a closed stage. If you're never satisfied with a stage and two revision rounds can't fix it, that stage's fee is never owed.",
+      "Per stage, after you sign that stage off as satisfied against the acceptance criteria we agreed in writing before the stage began. A signed stage is a closed stage. In practice, payment happens at two points: 40% of the fee when the Web Development stage is signed off, and the remaining 60% at final delivery. If you're never satisfied with a stage and two revision rounds can't fix it, that stage's fee is never owed.",
   },
   {
     question: 'What counts as "satisfied"? Isn\'t that vague?',
