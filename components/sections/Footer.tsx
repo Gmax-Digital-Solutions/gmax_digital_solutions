@@ -86,7 +86,7 @@ const Footer = () => {
             className="w-full max-w-sm px-8 py-12 rounded-xl"
           >
             <h3 className="text-xl font-black text-white mb-3">
-              Get our free playbook for e-commerce marketing.
+              Find where your site leaks sales.
             </h3>
             {submitted && (
               <div className="text-green-800 px-4 py-3 rounded mb-4">
@@ -99,8 +99,9 @@ const Footer = () => {
               </div>
             )}
             <p className="text-white/70 text-sm leading-relaxed mb-6 font-inter">
-              Rank higher on Google. Appear in ChatGPT, Perplexity, and Gemini.
-              Reduce your ad spend. No spam.
+              Get the free 15-Point Self-Teardown: twenty minutes, your phone,
+              and an honest score. No spam — just the checklist and the
+              occasional idea worth your time.
             </p>
             <input
               type="text"

@@ -26,19 +26,14 @@ const Newsletter = () => {
               </span>
 
               <h2 className="text-5xl md:text-6xl font-black tracking-tighter text-on-surface leading-[1.1]">
-                How e-commerce brands get found <br />
-                <span className="text-zinc-400 font-light italic">
-                  on Google and AI search
-                </span>
+                Why they look and don&apos;t buy.
               </h2>
 
               <p className="text-2xl text-on-surface-variant font-light leading-relaxed max-w-xl">
-                Practical strategies for ranking higher, appearing in AI tools,
-                and reducing ad spend.
-                <br />
-                <span className="text-primary font-bold italic">
-                  Get our free AI Search Visibility playbook!
-                </span>
+                The free 15-point self-teardown for beauty and e-commerce
+                websites. Twenty minutes on your phone shows you exactly where
+                your site is leaking the sales your traffic should be
+                producing.
               </p>
             </div>
           </div>
