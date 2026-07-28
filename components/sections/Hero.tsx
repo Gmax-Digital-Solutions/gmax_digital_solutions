@@ -41,15 +41,18 @@ const Hero = () => {
           <span className="inline-block px-3 py-1 bg-surface-container-low text-primary font-bold text-[10px] uppercase tracking-widest mb-6">
             UK E-Commerce Agency
           </span>
+          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-primary mb-4">
+            Your traffic deserves a site that converts it.
+          </p>
           <h1 className="text-editorial-lg text-[#241E20] mb-8">
-            The agency that <span className="text-primary-container">gets paid last.</span>
+            The agency that{" "}
+            <span className="text-primary-container">gets paid last.</span>
           </h1>
           <p className="text-lg text-on-surface-variant max-w-lg mb-4 leading-relaxed">
             UK e-commerce brands hand agencies £8,000–£15,000 upfront — then
             hope. We flipped it. You cover operational costs only while we
-            build. Our fee waits until each stage is delivered and you've
-            signed it off as satisfied. If we can't fix it, you owe us
-            nothing.
+            build. Our fee waits until each stage is delivered and you've signed
+            it off as satisfied. If we can't fix it, you owe us nothing.
           </p>
           <div className="flex flex-col sm:flex-row flex-wrap gap-4 mt-8">
             <Link

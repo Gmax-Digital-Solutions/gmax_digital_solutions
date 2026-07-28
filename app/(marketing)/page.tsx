@@ -1,5 +1,6 @@
 import Hero from "@/components/sections/Hero";
 import PainSection from "@/components/sections/PainSection";
+import ValuePropSection from "@/components/sections/ValuePropSection";
 import GuaranteeSnapshot from "@/components/sections/GuaranteeSnapshot";
 import HonestySection from "@/components/sections/HonestySection";
 import ProcessSection from "@/components/sections/ProcessSection";
@@ -19,6 +20,7 @@ export default async function Home() {
     <div className="flex flex-1 flex-col h-full w-[100%] text-on-surface">
       <Hero />
       <PainSection />
+      <ValuePropSection />
       <GuaranteeSnapshot />
       <HonestySection />
       <ProcessSection />
