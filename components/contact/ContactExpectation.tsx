@@ -12,25 +12,25 @@ type ResponseStep = {
 const steps: ResponseStep[] = [
   {
     number: "01",
-    title: "Submit your store details",
+    title: "Tell us about your store",
     description:
-      "We gather your URL, industry, and current marketing approach so we can run an accurate audit.",
+      "Share your store URL, what you sell, and the conversion challenge you want to address.",
     bgClass: "bg-white",
     numberColorClass: "text-surface-container",
   },
   {
     number: "02",
-    title: "We run your free audit",
+    title: "We review the opportunity",
     description:
-      "Check where you rank on Google, whether you appear in AI search tools, and compare you to competitors.",
+      "We discuss the buying journey, your goals, and whether the Conversion Fix Sprint is the right fit.",
     bgClass: "bg-surface-container-low",
     numberColorClass: "text-surface-container-highest",
   },
   {
     number: "03",
-    title: "You get your 90-day roadmap",
+    title: "Agree the next step",
     description:
-      "3 actionable fixes ranked by impact. Plus your full visibility report. All yours to keep.",
+      "If the engagement makes sense, we confirm its scope, deliverables, and fee before implementation begins.",
     bgClass: "bg-white",
     numberColorClass: "text-surface-container",
   },
@@ -41,7 +41,7 @@ const ResponseExpectation: React.FC = () => {
     <section className="py-24 px-8 bg-white text-on-surface-variant">
       <div className="max-w-7xl mx-auto">
         <h2 className="text-3xl font-bold tracking-tight mb-16">
-          How your free AI Search Visibility Audit works
+          What happens after you get in touch
         </h2>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-0 border border-outline-variant/30 rounded-xl overflow-hidden">

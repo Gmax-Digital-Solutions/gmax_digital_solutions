@@ -6,7 +6,7 @@ import { trackEvent } from "@/lib/analytics/posthog";
 
 const RequestProposalButton = () => {
   return (
-    <Link href="contact#proposal">
+    <Link href="/contact#proposal">
       <motion.button
         type="button"
         className="rounded-sm bg-primary px-4 py-2 text-sm font-medium text-on-primary shadow-sm transition hover:bg-primary/90 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-focus"
@@ -15,11 +15,11 @@ const RequestProposalButton = () => {
         onClick={() =>
           trackEvent("proposal_requested", {
             location: "navbar",
-            label: "request proposal",
+            label: "discuss conversion sprint",
           })
         }
       >
-        Request Proposal
+        Discuss the Sprint
       </motion.button>
     </Link>
   );

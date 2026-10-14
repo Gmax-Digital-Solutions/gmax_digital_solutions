@@ -8,29 +8,26 @@ const SolutionBridge = () => {
     <section className="relative bg-white py-24 px-8">
       <div className="max-w-4xl mx-auto text-center">
         <h2 className="text-3xl md:text-4xl font-black text-[#241E20] mb-8">
-          Built for where search is going.
+          Conversion work starts with the buying journey.
         </h2>
         <p className="text-lg text-on-surface-variant leading-relaxed mb-10">
-          When someone asks ChatGPT or Perplexity to recommend a brand in
-          your space, you're either in the answer or you don't exist. Every
-          site we build is optimised for Google and for AI search — schema,
-          structure, and content designed to be cited, not just crawled. We
-          don't sell this as a premium add-on. It's simply how everything we
-          build works, because building for yesterday's search alone would
-          be selling you a site with an expiry date.
+          A store can lose a ready-to-buy customer through unclear product
+          information, weak reassurance, awkward mobile interactions, or an
+          unexpected step in checkout. We review the experience as a customer
+          would, then focus the work on the friction that matters most.
         </p>
         <Link
-          href="/audit"
+          href="/services"
           onClick={() =>
-            trackEvent("ai_audit_btn_clicked", {
-              location: "homepage_aeo_section",
-              label: "audit_btn",
+            trackEvent("services_page_clicked", {
+              location: "homepage_solution_section",
+              label: "view_conversion_sprint",
             })
           }
           className="inline-flex items-center gap-3 bg-[#241E20] text-white px-8 py-4 rounded-lg font-bold hover:bg-[#241E20]/90 transition-all active:scale-95"
         >
-          Run the free AI visibility audit on your site
-          <span className="material-symbols-outlined">trending_up</span>
+          See how the sprint works
+          <span className="material-symbols-outlined">arrow_forward</span>
         </Link>
       </div>
     </section>

@@ -3,7 +3,7 @@ import DotGrid from "../DotGrid";
 
 const FeaturedPerspective = async () => {
   const featuredInsight = await getSingleFeaturedInsight();
-  console.log(featuredInsight);
+  if (!featuredInsight) return null;
 
   return (
     <section className="relative py-24 px-6 bg-inverse-surface">

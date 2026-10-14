@@ -2,16 +2,16 @@ import { Card } from "../ui/Card";
 
 const cards = [
   {
-    heading: "“The results are coming.”",
-    body: "Months of invoices. A dashboard you don't understand. Results that are always two weeks away. The agency got paid in full on day one — so what exactly is their hurry?",
+    heading: "People are landing, but not buying.",
+    body: "Traffic is there, but product pages are confusing, mobile friction is slowing momentum, and the buying journey is leaking before the customer ever reaches checkout.",
   },
   {
-    heading: "Traffic, but no sales.",
-    body: "Visitors arrive and leave without buying. You know something on the site is broken. Nobody will tell you what, because diagnosing it honestly might mean admitting the last rebuild didn't work.",
+    heading: "Your site is telling a weaker story than the brand.",
+    body: "The product is strong, but weak trust signals, unclear navigation, and inconsistent shopping experiences mean visitors hesitate.",
   },
   {
-    heading: "A website your brand deserves better than.",
-    body: "Your product is premium. Your site says otherwise — and every press feature, every wholesale enquiry, every ad click lands on it.",
+    heading: "Acquisition spend is rising, while conversion stays flat.",
+    body: "When the issue is in the funnel, more traffic just amplifies the leak. The real opportunity is often in fixing what is already there.",
   },
 ];
 
@@ -20,7 +20,8 @@ const PainSection = () => {
     <section className="bg-surface-container-low py-24 px-6">
       <div className="max-w-7xl mx-auto">
         <h2 className="text-3xl md:text-4xl font-black text-on-background mb-16 max-w-3xl">
-          You've heard every agency promise. You've probably paid for a few.
+          The problem is rarely a lack of demand. It is often friction in the
+          path to purchase.
         </h2>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
@@ -37,8 +38,8 @@ const PainSection = () => {
         </div>
 
         <p className="text-2xl md:text-3xl font-bold text-primary max-w-3xl">
-          The common thread isn't bad luck. It's a payment model where the
-          agency wins whether you do or not.
+          Founders shouldn&apos;t have to spend more on traffic while simple
+          conversion issues keep costing them sales.
         </p>
       </div>
     </section>

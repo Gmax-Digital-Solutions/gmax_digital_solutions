@@ -7,11 +7,11 @@ import Footer from "@/components/sections/Footer";
 export const metadata: Metadata = {
   title: "FAQ",
   description:
-    "Straight answers about how the Outrageous Guarantee works, what you pay, and when we get paid.",
+    "Straight answers about our Shopify CRO sprint, how we scope the work, and how we structure the engagement for founder-led eCommerce brands.",
   openGraph: {
     title: "FAQ | Gmax Digital",
     description:
-      "Straight answers about how the Outrageous Guarantee works, what you pay, and when we get paid.",
+      "Straight answers about our Shopify CRO sprint, how we scope the work, and how we structure the engagement for founder-led eCommerce brands.",
     url: "https://gmaxdigitals.com/faq",
     images: [{ url: "/og-image.png", width: 1200, height: 630 }],
   },

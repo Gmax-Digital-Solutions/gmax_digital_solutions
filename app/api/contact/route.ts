@@ -2,7 +2,6 @@ import { NextResponse } from "next/server";
 import { contactSchema } from "@/lib/validations/contact-schema";
 import { supabaseServer } from "@/lib/supabase/server";
 import { Resend } from "resend";
-import { identifyServerUser } from "@/lib/analytics/posthog-server";
 
 const resend = new Resend(process.env.NEXT_PUBLIC_RESEND_KEY);
 
@@ -35,10 +34,11 @@ export async function POST(req: Request) {
     ]);
 
     if (error) {
+      console.error("Contact message storage failed", { code: error.code });
       return NextResponse.json(
         {
           success: false,
-          message: error.message,
+          message: "Unable to submit contact request",
         },
         { status: 500 },
       );
@@ -51,24 +51,15 @@ export async function POST(req: Request) {
       subject: "New Contact Form Submission",
       html: `
         <h2>New Inquiry</h2>
-        <p><strong>Name:</strong> ${fullName}</p>
-        <p><strong>Email:</strong> ${email}</p>
-        <p><strong>Company:</strong> ${company}</p>
-        <p><strong>Need:</strong> ${helpWith}</p>
-        <p><strong>Message:</strong><br/> ${message}</p>
+        <p><strong>Name:</strong> ${escapeHtml(fullName)}</p>
+        <p><strong>Email:</strong> ${escapeHtml(email)}</p>
+        <p><strong>Company:</strong> ${escapeHtml(company)}</p>
+        <p><strong>Need:</strong> ${escapeHtml(helpWith)}</p>
+        <p><strong>Message:</strong><br/> ${escapeHtml(message).replace(/\r?\n/g, "<br/>")}</p>
       `,
     });
 
     // Auto reply to user
-    await identifyServerUser(email, {
-      full_name: fullName,
-      email,
-      company,
-      help_with: helpWith,
-      message,
-      form: "contact_page",
-    });
-
     await resend.emails.send({
       from: "Gmax Digital <hello@gmaxdigitals.com>",
       to: [email],
@@ -121,7 +112,7 @@ export async function POST(req: Request) {
                 </h2>
 
                 <p style="margin:0 0 16px 0; font-size:15px; line-height:1.6; color:#555;">
-                  Hi ${fullName},
+                  Hi ${escapeHtml(fullName)},
                 </p>
 
                 <p style="margin:0 0 24px 0; font-size:15px; line-height:1.6; color:#555;">
@@ -188,7 +179,9 @@ export async function POST(req: Request) {
       message: "Contact submitted successfully",
     });
   } catch (err) {
-    console.log(err);
+    console.error("Contact form request failed", {
+      name: err instanceof Error ? err.name : "UnknownError",
+    });
     return NextResponse.json(
       {
         success: false,
@@ -197,4 +190,17 @@ export async function POST(req: Request) {
       { status: 500 },
     );
   }
+}
+
+function escapeHtml(value: string) {
+  return value.replace(/[&<>"']/g, (character) => {
+    const entities: Record<string, string> = {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;",
+    };
+    return entities[character];
+  });
 }

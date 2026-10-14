@@ -10,34 +10,39 @@ type FAQItem = {
 
 const faqs: FAQItem[] = [
   {
-    question: "What exactly do I pay during the build?",
+    question: "What is the Conversion Fix Sprint?",
     answer:
-      "Operational costs only — hosting, tools, third-party subscriptions, and specialist delivery partners where a stage needs them. Every line is shown to you at cost, passed through transparently, and collected monthly in advance. None of it is our fee.",
+      "A focused engagement to review your Shopify store's buying journey, identify conversion friction, prioritise the most relevant improvements, and implement the agreed scope.",
   },
   {
-    question: "When do you actually get paid?",
+    question: "What parts of the store do you review?",
     answer:
-      "Per stage, after you sign that stage off as satisfied against the acceptance criteria we agreed in writing before the stage began. A signed stage is a closed stage. In practice, payment happens at two points: 40% of the fee when the Web Development stage is signed off, and the remaining 60% at final delivery. If you're never satisfied with a stage and two revision rounds can't fix it, that stage's fee is never owed.",
+      "The review is tailored to the store and may include product pages, navigation, mobile usability, trust signals, cart experience, and checkout. The specific areas depend on the store and the information available.",
   },
   {
-    question: 'What counts as "satisfied"? Isn\'t that vague?',
+    question: "Do you redesign the whole store?",
     answer:
-      "It would be, if we left it as a feeling. We don't. Before each stage starts, we agree in writing what done looks like — specific deliverables, not vibes. You judge the stage against that document. That protects you from us, and us from moving goalposts. Both protections are the point.",
+      "Not by default. The sprint focuses on the conversion issues identified during review. If a broader redesign appears necessary, that would need to be discussed and scoped separately before work begins.",
   },
   {
-    question: "What's the catch?",
+    question: "How much does the sprint cost?",
     answer:
-      "The catch is the application. We can only carry this level of risk on projects we're confident about, so we're selective, and we'll tell you no if we don't believe we can win for you. If that filter feels unusual — good. It's the reason the guarantee can exist at all.",
+      "The fee depends on the agreed scope. We discuss the store and the work required first, then confirm scope and pricing before implementation begins.",
   },
   {
-    question: "Do you guarantee rankings or revenue?",
+    question: "Do you guarantee a conversion lift?",
     answer:
-      "No, and be suspicious of anyone who does — nobody controls Google's or ChatGPT's behaviour, and promising otherwise is exactly the kind of fiction this industry needs less of. We guarantee the work: agreed deliverables, executed properly, to your written satisfaction, or unpaid.",
+      "No specific uplift is promised. Results depend on factors including traffic quality, product-market fit, pricing, and customer behaviour. We focus on diagnosing issues and delivering the improvements agreed in the project scope.",
   },
   {
-    question: "You're a new agency. Why should I trust you?",
+    question: "What if we are not a good fit?",
     answer:
-      "Don't trust us. Trust the terms. Every established agency asks you to trust their past; we ask you to read one page of terms where every risk sits on our side of the table. When we have client results worth showing, they'll be on this site with real names and permission. Until then, the terms are the proof.",
+      "Discovery is a chance to understand your store and goals before either side commits to a scope. If the sprint is not appropriate, we will say so rather than recommend work that does not fit.",
+  },
+  {
+    question: "Where can I see examples of your work?",
+    answer:
+      "OCHRE is a concept e-commerce demonstration brand, not a client case study. Any client results or case studies will be clearly identified and shared with permission.",
   },
 ];
 
@@ -63,23 +68,32 @@ const FAQSection: React.FC = () => {
               key={index}
               className="group bg-surface-container-lowest p-8 rounded-lg editorial-shadow transition-all hover:bg-white"
             >
-              <div
-                className="flex justify-between items-center cursor-pointer"
+              <button
+                type="button"
+                id={`faq-question-${index}`}
+                aria-expanded={openIndex === index}
+                aria-controls={`faq-answer-${index}`}
+                className="flex w-full justify-between items-center text-left"
                 onClick={() => toggleFAQ(index)}
               >
-                <h3 className="text-xl font-bold tracking-tight">
+                <span className="text-xl font-bold tracking-tight">
                   {faq.question}
-                </h3>
+                </span>
                 <span
+                  aria-hidden="true"
                   className={`material-symbols-outlined text-primary-container transition-transform ${
                     openIndex === index ? "rotate-180" : ""
                   }`}
                 >
                   expand_more
                 </span>
-              </div>
+              </button>
               {openIndex === index && (
-                <div className="mt-4 text-on-surface-variant leading-relaxed">
+                <div
+                  id={`faq-answer-${index}`}
+                  aria-labelledby={`faq-question-${index}`}
+                  className="mt-4 text-on-surface-variant leading-relaxed"
+                >
                   {faq.answer}
                 </div>
               )}

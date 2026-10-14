@@ -1,33 +1,38 @@
 const stages = [
   {
     number: "1",
-    title: "Planning",
-    body: "Strategy, scope, and the written criteria everything gets judged against.",
+    title: "Discovery",
+    body: "We review the business context, the current shopping experience, and the commercial goals behind the store.",
   },
   {
     number: "2",
-    title: "R&D",
-    body: "Your market, your competitors, what your customers actually respond to.",
+    title: "Diagnostic audit",
+    body: "We review the buying journey for relevant friction points in product, mobile, cart, trust, and checkout behaviour.",
   },
   {
     number: "3",
-    title: "Web Development",
-    body: "The build. Fast, mobile-first, made to sell, not just to look.",
+    title: "Prioritisation",
+    body: "We determine which issues are actually worth fixing first based on customer impact and commercial importance.",
+  },
+  {
+    number: "4",
+    title: "Scope approval",
+    body: "The agreed fixes, expected outcomes, exclusions, and revision boundaries are documented before build work begins.",
   },
   {
     number: "5",
-    title: "SEO + AEO",
-    body: "Found on Google, and found when someone asks an AI to recommend a brand.",
+    title: "Implementation",
+    body: "Approved fixes are implemented under GMAX management and QA, with a clear focus on the purchase journey.",
   },
   {
     number: "6",
-    title: "CRO",
-    body: "Turning the traffic you already have into orders you currently lose.",
+    title: "Quality assurance",
+    body: "We verify the agreed functionality, relevant mobile experience, and whether the changes truly addressed the problem.",
   },
   {
     number: "7",
-    title: "Email Marketing",
-    body: "The channel you own, turning one-time buyers into repeat revenue.",
+    title: "Handover",
+    body: "The client receives a final handover with any remaining recommendations and agreed deliverables clearly documented.",
   },
 ];
 
@@ -36,7 +41,7 @@ const ProcessSection = () => {
     <section className="bg-surface py-24 px-6">
       <div className="max-w-7xl mx-auto">
         <h2 className="text-3xl md:text-4xl font-black text-on-background mb-4">
-          How it works
+          How the Conversion Fix Sprint works
         </h2>
         <div className="flex flex-col md:flex-row items-stretch gap-4 md:gap-6 mb-16">
           <div className="flex-1 rounded-xl border border-outline-variant/30 bg-white p-8">
@@ -45,12 +50,13 @@ const ProcessSection = () => {
                 1
               </span>
               <h3 className="text-lg font-bold text-on-background">
-                Get the Free Diagnosis
+                Discovery call
               </h3>
             </div>
             <p className="text-on-surface-variant leading-relaxed">
-              Send us your URL. Get a real, specific teardown of what's costing
-              you sales — no call required.
+              We understand the founder&apos;s business, the store&apos;s
+              current behaviour, and the commercial concerns driving the
+              engagement.
             </p>
           </div>
           <div className="flex-1 rounded-xl border border-outline-variant/30 bg-white p-8">
@@ -59,12 +65,12 @@ const ProcessSection = () => {
                 2
               </span>
               <h3 className="text-lg font-bold text-on-background">
-                Get a Guaranteed Plan
+                Diagnostic review
               </h3>
             </div>
             <p className="text-on-surface-variant leading-relaxed">
-              A proposal broken into clear, written stages. No fee is due on a
-              stage until you've confirmed it in writing.
+              We look at the most relevant conversion issues in the customer
+              journey and identify what is likely creating friction.
             </p>
           </div>
           <div className="flex-1 rounded-xl border border-outline-variant/30 bg-white p-8">
@@ -73,17 +79,12 @@ const ProcessSection = () => {
                 3
               </span>
               <h3 className="text-lg font-bold text-on-background">
-                Watch It Work, Stage by Stage
+                Agreed implementation
               </h3>
             </div>
             <p className="text-on-surface-variant leading-relaxed">
-              You see each stage's outcome before paying for the next one.{" "}
-              <a
-                href="#seven-stages"
-                className="text-primary underline decoration-primary/40 underline-offset-4"
-              >
-                Full mechanics below, if you want them.
-              </a>
+              The agreed improvements are implemented and reviewed before final
+              sign-off.
             </p>
           </div>
         </div>
@@ -92,13 +93,12 @@ const ProcessSection = () => {
           className="text-3xl md:text-4xl font-black text-on-background mb-4"
           id="seven-stages"
         >
-          Seven stages. Seven sign-offs. Zero mystery.
+          Seven steps. Clear priorities. No vague scope.
         </h2>
         <p className="text-lg text-on-surface-variant max-w-2xl mb-16 leading-relaxed">
-          Every project moves through the same seven stages. Each one has
-          acceptance criteria agreed in writing before it starts, and each one
-          ends with your signature — not our opinion — deciding whether it's
-          done.
+          Each sprint follows a defined process so that the work, the
+          deliverables, and the expected outcomes are transparent before
+          implementation starts.
         </p>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-12 mb-16">
@@ -118,8 +118,8 @@ const ProcessSection = () => {
         </div>
 
         <p className="text-on-surface-variant border-t border-outline-variant/30 pt-8">
-          Two revision rounds per stage. Ten business days to give feedback.
-          Everything in writing. The full mechanics are on the guarantee page.
+          We recommend improvements based on the diagnostic review, but the
+          final scope and priorities are agreed before implementation begins.
         </p>
       </div>
     </section>

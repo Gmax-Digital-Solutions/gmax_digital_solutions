@@ -5,6 +5,7 @@ import WomenHero from "@/public/images/women_business.jpg";
 import Image from "next/image";
 import Link from "next/link";
 import { trackEvent } from "@/lib/analytics/posthog";
+import { DISCOVERY_CALL_URL } from "@/lib/site-config";
 
 export default function AboutHero() {
   return (
@@ -43,44 +44,50 @@ export default function AboutHero() {
           </span>
 
           <h1 className="mb-8 text-6xl font-bold tracking-tighter leading-[1.05] text-on-background md:text-7xl">
-            We're not hiding <span className="italic text-primary">that we're new.</span>
+            We help founder-led Shopify brands{" "}
+            <span className="italic text-primary">
+              turn more of their traffic into orders.
+            </span>
           </h1>
 
           <p className="mb-12 max-w-2xl text-xl leading-relaxed text-on-surface-variant md:text-2xl">
-            Gmax Digital is a founding-stage agency for UK e-commerce brands.
-            No decade of case studies, no wall of clients. What we have
-            instead: a guarantee that puts the risk on us, not you.
+            GMAX works with growth-minded eCommerce brands to diagnose
+            conversion friction, prioritise the right fixes, and implement
+            changes that improve the buying journey without bloating the
+            experience.
           </p>
 
           <div className="flex flex-wrap gap-4">
             <Link
-              href="/guarantee"
+              href={DISCOVERY_CALL_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               onClick={() =>
-                trackEvent("guarantee_btn_clicked", {
+                trackEvent("discovery_call_clicked", {
                   location: "about_hero",
                   source: "about_page",
-                  label: "See the guarantee",
+                  label: "Book a discovery call",
                 })
               }
               className="group inline-flex items-center rounded-lg bg-primary-container px-8 py-4 text-lg font-bold text-white transition-all hover:scale-[1.02]"
             >
-              See how the guarantee works
+              Book a Discovery Call
               <span className="ml-2 transition-transform group-hover:translate-x-1">
                 →
               </span>
             </Link>
             <Link
-              href="/audit"
+              href="/services"
               onClick={() =>
-                trackEvent("audit_btn_clicked", {
+                trackEvent("services_page_clicked", {
                   location: "about_hero",
                   source: "about_page",
-                  label: "Free audit",
+                  label: "See the sprint",
                 })
               }
               className="inline-flex items-center rounded-lg border-2 border-on-background px-8 py-4 text-lg font-bold text-on-background transition-all hover:bg-on-background hover:text-white"
             >
-              Get a free site audit
+              See the sprint
             </Link>
           </div>
         </div>

@@ -1,65 +1,64 @@
 import { NextResponse } from "next/server";
+import { getServerSession } from "next-auth";
+import { authOptions } from "@/lib/auth/options";
+import { isAdminSession } from "@/lib/auth/admin-auth";
 import { supabaseServer } from "@/lib/supabase/server";
+import {
+  contentCreateSchema,
+  contentUpdateSchema,
+} from "@/lib/validations/content-schema";
 
-type Params = {
-  params: {
-    slug: string;
-  };
-};
+async function requireAdmin() {
+  const session = await getServerSession(authOptions);
+  if (!session) {
+    return NextResponse.json(
+      { error: "Authentication required" },
+      { status: 401 },
+    );
+  }
+  if (!isAdminSession(session)) {
+    return NextResponse.json(
+      { error: "Administrator access required" },
+      { status: 403 },
+    );
+  }
+  return null;
+}
+
+function getSlug(req: Request) {
+  return new URL(req.url).searchParams.get("slug")?.trim() ?? "";
+}
 
 export async function POST(req: Request) {
+  const denied = await requireAdmin();
+  if (denied) return denied;
+
+  let body: unknown;
   try {
-    const body = await req.json();
+    body = await req.json();
+  } catch {
+    return NextResponse.json({ error: "Invalid request" }, { status: 400 });
+  }
 
-    const {
-      content_type,
-      title,
-      slug,
-      excerpt,
-      featured_image,
-      author,
-      category,
-      read_time,
-      content_blocks,
-      client_name,
-      industry,
-      status,
-      seo_title,
-      seo_description,
-    } = body;
-
-    if (!content_type || !title || !slug) {
-      return NextResponse.json(
-        { error: "content_type, title and slug are required" },
-        { status: 400 },
-      );
-    }
-
-    const { data, error } = await supabaseServer.from("content").insert(
-      Array.isArray(body)
-        ? body
-        : [
-            {
-              content_type,
-              title,
-              slug,
-              excerpt,
-              featured_image,
-              author,
-              category,
-              read_time,
-              content_blocks,
-              client_name,
-              industry,
-              status,
-              seo_title,
-              seo_description,
-            },
-          ],
+  const parsed = contentCreateSchema.safeParse(body);
+  if (!parsed.success) {
+    return NextResponse.json(
+      { error: "Invalid content payload" },
+      { status: 400 },
     );
+  }
+
+  try {
+    const { data, error } = await supabaseServer
+      .from("content")
+      .insert(parsed.data);
 
     if (error) {
-      return NextResponse.json({ error: error.message }, { status: 500 });
+      console.error("Content creation failed", { code: error.code });
+      return NextResponse.json(
+        { error: "Unable to create content" },
+        { status: 500 },
+      );
     }
 
     return NextResponse.json(
@@ -70,66 +69,156 @@ export async function POST(req: Request) {
       { status: 201 },
     );
   } catch (error) {
+    console.error("Content creation request failed", {
+      name: error instanceof Error ? error.name : "UnknownError",
+    });
     return NextResponse.json(
-      {
-        error: "Invalid request",
-      },
+      { error: "Unable to create content" },
       { status: 500 },
     );
   }
 }
 
-// export async function GET(req: Request, {params}: Params) {
-
-// }
-
-export async function GET(req: Request, { params }: Params) {
-  const { data, error } = await supabaseServer
-    .from("content")
-    .select("*")
-    .eq("slug", params.slug)
-    .single();
-
-  if (error) {
-    return NextResponse.json({ error: error.message }, { status: 404 });
+export async function GET(req: Request) {
+  const slug = getSlug(req);
+  if (!slug) {
+    return NextResponse.json(
+      { error: "A content slug is required" },
+      { status: 400 },
+    );
   }
 
-  return NextResponse.json(data);
-}
-
-export async function PATCH(req: Request, { params }: Params) {
   try {
-    const body = await req.json();
-
     const { data, error } = await supabaseServer
       .from("content")
-      .update(body)
-      .eq("slug", params.slug);
+      .select("*")
+      .eq("slug", slug)
+      .eq("status", "published")
+      .maybeSingle();
 
     if (error) {
-      return NextResponse.json({ error: error.message }, { status: 500 });
+      console.error("Public content read failed", { code: error.code });
+      return NextResponse.json(
+        { error: "Unable to load content" },
+        { status: 500 },
+      );
+    }
+    if (!data) {
+      return NextResponse.json({ error: "Content not found" }, { status: 404 });
+    }
+
+    return NextResponse.json(data);
+  } catch {
+    return NextResponse.json(
+      { error: "Unable to load content" },
+      { status: 500 },
+    );
+  }
+}
+
+export async function PATCH(req: Request) {
+  const denied = await requireAdmin();
+  if (denied) return denied;
+
+  const slug = getSlug(req);
+  if (!slug) {
+    return NextResponse.json(
+      { error: "A content slug is required" },
+      { status: 400 },
+    );
+  }
+
+  let body: unknown;
+  try {
+    body = await req.json();
+  } catch {
+    return NextResponse.json({ error: "Invalid request" }, { status: 400 });
+  }
+
+  const parsed = contentUpdateSchema.safeParse(body);
+  if (!parsed.success) {
+    return NextResponse.json(
+      { error: "Invalid content payload" },
+      { status: 400 },
+    );
+  }
+
+  try {
+    const { data, error } = await supabaseServer
+      .from("content")
+      .update(parsed.data)
+      .eq("slug", slug)
+      .select("slug")
+      .maybeSingle();
+
+    if (error) {
+      console.error("Content update failed", { code: error.code });
+      return NextResponse.json(
+        { error: "Unable to update content" },
+        { status: 500 },
+      );
+    }
+    if (!data) {
+      return NextResponse.json({ error: "Content not found" }, { status: 404 });
     }
 
     return NextResponse.json({
       message: "Content updated successfully",
       data,
     });
-  } catch {
+  } catch (error) {
+    console.error("Content update request failed", {
+      name: error instanceof Error ? error.name : "UnknownError",
+    });
     return NextResponse.json(
-      { error: "Failed to update content" },
+      { error: "Unable to update content" },
       { status: 500 },
     );
   }
 }
 
-export async function DELETE(req: Request, { params }: Params) {
-  const { error } = await supabaseServer
-    .from("content")
-    .delete()
-    .eq("slug", params.slug);
+export async function DELETE(req: Request) {
+  const denied = await requireAdmin();
+  if (denied) return denied;
+
+  const slug = getSlug(req);
+  if (!slug) {
+    return NextResponse.json(
+      { error: "A content slug is required" },
+      { status: 400 },
+    );
+  }
+
+  let data: { slug: string } | null;
+  let error: { code?: string } | null;
+  try {
+    const result = await supabaseServer
+      .from("content")
+      .delete()
+      .eq("slug", slug)
+      .select("slug")
+      .maybeSingle();
+    data = result.data;
+    error = result.error;
+  } catch (caught) {
+    console.error("Content deletion request failed", {
+      name: caught instanceof Error ? caught.name : "UnknownError",
+    });
+    return NextResponse.json(
+      { error: "Unable to delete content" },
+      { status: 500 },
+    );
+  }
 
   if (error) {
-    return NextResponse.json({ error: error.message }, { status: 500 });
+    console.error("Content deletion failed", { code: error.code });
+    return NextResponse.json(
+      { error: "Unable to delete content" },
+      { status: 500 },
+    );
+  }
+  if (!data) {
+    return NextResponse.json({ error: "Content not found" }, { status: 404 });
   }
 
   return NextResponse.json({

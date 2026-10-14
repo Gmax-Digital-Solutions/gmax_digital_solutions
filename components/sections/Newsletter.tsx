@@ -4,8 +4,16 @@ import BorderGlow from "../BorderGlow";
 import { useNewsletter } from "@/hooks/useNewsletter";
 
 const Newsletter = () => {
-  const { formData, setFormData, errors, handleSubmit, submitted, loading } =
-    useNewsletter();
+  const {
+    formData,
+    setFormData,
+    errors,
+    handleSubmit,
+    submitted,
+    submittedMessage,
+    submissionWarning,
+    loading,
+  } = useNewsletter();
 
   return (
     <section
@@ -22,7 +30,7 @@ const Newsletter = () => {
             <div className="space-y-6">
               <span className="text-xs uppercase tracking-[0.2em] font-extrabold text-primary flex items-center gap-3">
                 <span className="h-px w-8 bg-primary"></span>
-                SEO + AEO Insights
+                Conversion Notes
               </span>
 
               <h2 className="text-5xl md:text-6xl font-black tracking-tighter text-on-surface leading-[1.1]">
@@ -32,8 +40,7 @@ const Newsletter = () => {
               <p className="text-2xl text-on-surface-variant font-light leading-relaxed max-w-xl">
                 The free 15-point self-teardown for beauty and e-commerce
                 websites. Twenty minutes on your phone shows you exactly where
-                your site is leaking the sales your traffic should be
-                producing.
+                your site is leaking the sales your traffic should be producing.
               </p>
             </div>
           </div>
@@ -63,8 +70,10 @@ const Newsletter = () => {
 
                 <form onSubmit={handleSubmit} className="relative space-y-8">
                   {submitted && (
-                    <div className="bg-green-100 text-green-800 px-4 py-3 rounded">
-                      Successfully subscribed to the newsletter!
+                    <div
+                      className={`${submissionWarning ? "bg-amber-100 text-amber-900" : "bg-green-100 text-green-800"} px-4 py-3 rounded`}
+                    >
+                      {submittedMessage}
                     </div>
                   )}
                   {errors.api && (

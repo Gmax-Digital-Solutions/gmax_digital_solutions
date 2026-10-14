@@ -2,12 +2,16 @@
 
 import { newsletterSchema } from "@/lib/validations/newsletter-schema";
 import { useEffect, useState } from "react";
-import { identifyUser, trackEvent } from "@/lib/analytics/posthog";
+import { trackEvent } from "@/lib/analytics/posthog";
 
 export function useNewsletter() {
   const [formData, setFormData] = useState({ email: "", first_name: "" });
   const [errors, setErrors] = useState<Record<string, string[]>>({});
   const [submitted, setSubmitted] = useState(false);
+  const [submittedMessage, setSubmittedMessage] = useState(
+    "Successfully subscribed to the newsletter!",
+  );
+  const [submissionWarning, setSubmissionWarning] = useState(false);
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
@@ -34,23 +38,27 @@ export function useNewsletter() {
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (loading) return;
+
     setLoading(true);
+    setErrors({});
+    setSubmitted(false);
 
     const result = newsletterSchema.safeParse(formData);
-    console.log(result);
 
     if (!result.success) {
       setErrors(result.error.flatten().fieldErrors as Record<string, string[]>);
       setLoading(false);
+      return;
     }
 
     try {
-      const response = await fetch("api/newsletter", {
+      const response = await fetch("/api/newsletter", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify(formData),
+        body: JSON.stringify(result.data),
       });
 
       const data = await response.json();
@@ -61,19 +69,17 @@ export function useNewsletter() {
         return;
       }
 
+      setSubmittedMessage(
+        data.message || "Successfully subscribed to the newsletter!",
+      );
+      setSubmissionWarning(data.emailSent === false);
       setSubmitted(true);
-
-      identifyUser(formData.email, {
-        email: formData.email,
-        first_name: formData.first_name,
-        form: "newsletter_form",
-      });
 
       setFormData({ email: "", first_name: "" });
       trackEvent("newsletter_form_submitted", {
         form: "newsletter_form",
       });
-    } catch (error) {
+    } catch {
       setErrors({
         api: ["An unexpected error occurred. Please try again later."],
       });
@@ -89,6 +95,8 @@ export function useNewsletter() {
     errors,
     handleSubmit,
     submitted,
+    submittedMessage,
+    submissionWarning,
     loading,
   };
 }

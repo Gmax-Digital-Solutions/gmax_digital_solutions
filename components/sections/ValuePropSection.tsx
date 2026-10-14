@@ -2,20 +2,20 @@ import { Card } from "../ui/Card";
 
 const benefits = [
   {
-    heading: "A site that converts the traffic you already have",
-    body: "Not more visitors — more of your existing visitors becoming customers. We fix what's leaking before we talk about what's next.",
+    heading: "A clearer path to purchase",
+    body: "We diagnose the parts of the customer journey that are creating friction — from product-page clarity to mobile usability and cart confidence.",
   },
   {
-    heading: "Proof the work you've put in wasn't wasted",
-    body: "Your product is already good. This is about making sure your website finally says so.",
+    heading: "Fixes chosen based on evidence",
+    body: "Instead of random redesigns, we identify the highest-impact issues and prioritise improvements around the founder's commercial objectives.",
   },
   {
-    heading: "A partner whose money is on the line the same way yours is",
-    body: "We don't get paid until you've signed off that a stage actually worked. That's not a slogan — it's how the fee schedule is written.",
+    heading: "A process that reduces risk",
+    body: "The engagement is structured around agreed scope, acceptance criteria, and a clearly defined implementation process so there is less guesswork for everyone involved.",
   },
   {
-    heading: "Found on Google, and found when someone asks an AI",
-    body: "Every build is optimised for traditional search and for AI platforms like ChatGPT and Perplexity — because a site invisible to half of search traffic is already behind.",
+    heading: "Human, commercially focused implementation",
+    body: "The work is designed to improve the performance of the store without making it feel over-engineered or disconnected from the actual buying behaviour of the customer.",
   },
 ];
 
@@ -24,10 +24,11 @@ const ValuePropSection = () => {
     <section className="bg-surface-container-low py-24 px-6 border-t border-outline-variant/20">
       <div className="max-w-7xl mx-auto">
         <h2 className="text-3xl md:text-4xl font-black text-on-background mb-4 max-w-3xl">
-          What you actually get
+          What the Conversion Fix Sprint is designed to do
         </h2>
         <p className="text-lg text-on-surface-variant max-w-3xl mb-16 leading-relaxed">
-          Four outcomes. No jargon, no vague promises — this is the work.
+          We help founder-led stores remove conversion bottlenecks and increase
+          the percentage of existing traffic that turns into revenue.
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

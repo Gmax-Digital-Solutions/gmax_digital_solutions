@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { motion } from "framer-motion";
 import Link from "next/link";
+import { DISCOVERY_CALL_URL } from "@/lib/site-config";
 import { usePathname } from "next/navigation";
 
 type MobileMenuProps = {
@@ -12,7 +13,7 @@ type MobileMenuProps = {
 
 const primaryLinks = [
   { name: "Home", link: "/" },
-  { name: "Guarantee", link: "/guarantee" },
+  { name: "Our Process", link: "/services#seven-stages" },
   { name: "Insights", link: "/insights" },
   { name: "About", link: "/about" },
   { name: "Contact", link: "/contact" },
@@ -141,18 +142,20 @@ const MobileMenu: React.FC<MobileMenuProps> = ({ onClose }) => {
       {/* Footer CTA */}
       <div className="flex-shrink-0 p-6 bg-white shadow-[0_-8px_40px_-12px_rgba(32,26,28,0.06)]">
         <Link
-          href="/audit"
+          href={DISCOVERY_CALL_URL}
+          target="_blank"
+          rel="noopener noreferrer"
           onClick={() => onClose?.()}
           className="w-full bg-secondary-container text-on-secondary-container py-5 rounded-xl font-black text-sm uppercase tracking-widest shadow-lg hover:brightness-110 active:scale-[0.98] transition-all flex items-center justify-center gap-3"
         >
-          <span>Get Free AI Audit</span>
+          <span>Book a Discovery Call</span>
         </Link>
         <Link
           href="/contact#proposal"
           onClick={() => onClose?.()}
           className="w-full mt-4 bg-primary-container text-on-secondary-container py-5 rounded-xl font-black text-sm uppercase tracking-widest shadow-lg hover:brightness-110 active:scale-[0.98] transition-all flex items-center justify-center gap-3"
         >
-          <span>Request Proposal</span>
+          <span>Discuss the sprint</span>
         </Link>
       </div>
     </motion.div>

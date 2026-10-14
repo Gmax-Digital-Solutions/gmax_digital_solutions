@@ -8,11 +8,11 @@ import OneEngagementModel from "@/components/services/OneEngagementModel";
 export const metadata: Metadata = {
   title: "Services",
   description:
-    "Web design, SEO + AEO, advertising, CRO, and email marketing for UK e-commerce brands — delivered through 7 stages, each signed off before we invoice.",
+    "Shopify conversion optimisation for founder-led eCommerce brands: conversion diagnostics, implementation, prioritisation, and staged delivery for higher-performing online stores.",
   openGraph: {
     title: "Services | Gmax Digital",
     description:
-      "Web design, SEO + AEO, advertising, CRO, and email marketing for UK e-commerce brands — delivered through 7 stages, each signed off before we invoice.",
+      "Shopify conversion optimisation for founder-led eCommerce brands: conversion diagnostics, implementation, prioritisation, and staged delivery for higher-performing online stores.",
     url: "https://gmaxdigitals.com/services",
     images: [{ url: "/og-image.png", width: 1200, height: 630 }],
   },

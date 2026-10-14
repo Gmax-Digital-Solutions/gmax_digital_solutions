@@ -67,18 +67,20 @@ export async function getFeaturedInsights(): Promise<Insight[]> {
       .order("published_at", { ascending: false });
 
     if (error) {
-      console.log(error.message);
+      console.error("Featured insights query failed", { code: error.code });
       return [];
     }
 
     return data || [];
   } catch (error) {
-    console.error(error);
-    throw new Error("Error fetching featured insights data");
+    console.error("Featured insights request failed", {
+      name: error instanceof Error ? error.name : "UnknownError",
+    });
+    return [];
   }
 }
 
-export async function getSingleInsight(slug: string): Promise<Insight> {
+export async function getSingleInsight(slug: string): Promise<Insight | null> {
   try {
     const { data, error } = await supabaseServer
       .from("insights")
@@ -87,16 +89,16 @@ export async function getSingleInsight(slug: string): Promise<Insight> {
       .maybeSingle();
 
     if (error) {
-      console.log(error.message);
-
-      throw new Error("error fetching single insights");
+      console.error("Insight query failed", { code: error.code });
+      throw new Error("Unable to fetch insight");
     }
 
-    return data || [];
+    return data;
   } catch (error) {
-    console.log(error);
-
-    throw new Error("error fetching insight data");
+    console.error("Insight request failed", {
+      name: error instanceof Error ? error.name : "UnknownError",
+    });
+    throw new Error("Unable to fetch insight");
   }
 }
 
@@ -109,6 +111,8 @@ export async function getRelatedInsights(
       .from("insights")
       .select("*")
       .eq("category", category)
+      .eq("published", true)
+      .neq("slug", currentSlug)
       .limit(3);
 
     if (error) {
@@ -117,10 +121,12 @@ export async function getRelatedInsights(
       return [];
     }
 
-    return data;
+    return data || [];
   } catch (error) {
-    console.error(error);
-    throw new Error("Error fetching related insights data");
+    console.error("Related insights request failed", {
+      name: error instanceof Error ? error.name : "UnknownError",
+    });
+    return [];
   }
 }
 
@@ -155,4 +161,3 @@ export async function getSingleFeaturedInsight() {
     return null;
   }
 }
-

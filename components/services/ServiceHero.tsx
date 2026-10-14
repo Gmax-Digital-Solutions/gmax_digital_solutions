@@ -5,6 +5,7 @@ import { BadgeCheck } from "lucide-react";
 import Grainient from "../Grainient";
 import { trackEvent } from "@/lib/analytics/posthog";
 import Link from "next/link";
+import { DISCOVERY_CALL_URL } from "@/lib/site-config";
 
 export default function ServicesHero() {
   return (
@@ -40,32 +41,49 @@ export default function ServicesHero() {
         {/* Left Content */}
         <div className="relative z-10">
           <span className="mb-6 inline-block rounded bg-secondary/5 px-3 py-1 text-[0.75rem] font-bold uppercase tracking-widest text-secondary">
-            SEO + AEO for E-Commerce
+            Shopify Conversion Fix Sprint
           </span>
 
           <h1 className="mb-8 text-5xl font-black leading-[1.1] tracking-tight text-on-background md:text-6xl capitalize">
-            Get your UK e-commerce store found on{" "}
-            <span className="text-primary italic">Google and AI search</span>
+            Turn more of your existing traffic into revenue{" "}
+            <span className="text-primary italic">
+              without the usual redesign chaos.
+            </span>
           </h1>
 
           <p className="mb-10 max-w-xl text-xl leading-relaxed text-on-surface-variant">
-            Every project runs through 7 stages, each with written
-            acceptance criteria you sign off before we invoice for it. If we
-            can't get a stage right, that stage costs you nothing.
+            The work is designed around the real buying journey: identify the
+            friction, prioritise the fixes, and improve conversion without
+            losing the clarity and trust you need to keep customers moving to
+            checkout.
           </p>
 
           <div className="flex flex-wrap gap-4">
             <Link
-              href="/guarantee"
+              href={DISCOVERY_CALL_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               onClick={() =>
-                trackEvent("guarantee_btn_clicked", {
+                trackEvent("discovery_call_clicked", {
                   location: "service_hero",
-                  label: "see_guarantee",
+                  label: "book_discovery_call",
                 })
               }
               className="rounded-lg bg-primary px-8 py-4 text-lg font-bold text-on-secondary transition-all duration-300 hover:opacity-90 active:scale-95"
             >
-              See how the guarantee works
+              Book a Discovery Call
+            </Link>
+            <Link
+              href="/services#seven-stages"
+              onClick={() =>
+                trackEvent("services_process_clicked", {
+                  location: "service_hero",
+                  label: "see_process",
+                })
+              }
+              className="rounded-lg border-2 border-on-background px-8 py-4 text-lg font-bold text-on-background transition-all duration-300 hover:bg-on-background hover:text-white active:scale-95"
+            >
+              See the process
             </Link>
           </div>
         </div>
@@ -92,8 +110,8 @@ export default function ServicesHero() {
             </div>
 
             <p className="text-sm text-on-surface-variant">
-              You pay operational costs only until you sign off. Our fee
-              waits until you're satisfied.
+              We diagnose the real friction points before changing the store, so
+              the work stays focused and commercially relevant.
             </p>
           </div>
         </div>

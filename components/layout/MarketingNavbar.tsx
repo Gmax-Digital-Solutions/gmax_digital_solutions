@@ -59,10 +59,10 @@ const Navbar = () => {
               Services
             </Link>
             <Link
-              href="/guarantee"
+              href="/services#seven-stages"
               className="text-on-surface hover:text-primary"
             >
-              Guarantee
+              Our Process
             </Link>
             <Link
               href="/insights"

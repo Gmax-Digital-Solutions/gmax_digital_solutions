@@ -11,8 +11,8 @@ export default function FaqHero() {
           The questions everyone asks. Answered straight.
         </h1>
         <p className="text-lg md:text-xl leading-relaxed text-on-surface-variant max-w-2xl">
-          Straight answers about how the guarantee works, what you pay, and
-          when.
+          Straight answers about how the sprint works, what we review, and how
+          we scope the work before implementation begins.
         </p>
         <a
           href="#faq-list"

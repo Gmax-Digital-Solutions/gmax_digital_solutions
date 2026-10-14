@@ -3,16 +3,20 @@ import Footer from "@/components/sections/Footer";
 import { getSingleInsight, getRelatedInsights } from "@/lib/api/content";
 import ContentBlocks from "@/components/shared/ContentBlocks";
 import ArticleActions from "@/components/shared/ArticleActions";
+import Link from "next/link";
+import { notFound } from "next/navigation";
 
 export default async function SingleInsightPage({
   params,
 }: {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
 
   const insight = await getSingleInsight(slug);
-  const relatedInsights = await getRelatedInsights(slug, insight?.category);
+  if (!insight || !insight.published) notFound();
+
+  const relatedInsights = await getRelatedInsights(slug, insight.category);
 
   return (
     <main className="pt-32 bg-background text-on-background antialiased">
@@ -96,20 +100,20 @@ export default async function SingleInsightPage({
               </h3>
             </div>
 
-            <a
+            <Link
               href="/insights"
               className="hidden md:flex items-center gap-2 font-bold text-sm text-[#241E20] hover:text-primary transition-colors"
             >
               VIEW ALL INSIGHTS
               <span className="material-symbols-outlined">chevron_right</span>
-            </a>
+            </Link>
           </div>
           {relatedInsights.length > 0 ? (
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
               {relatedInsights?.map((insight, index) => (
-                <a
+                <Link
                   key={index}
-                  href="/insights/frictionless-conversion"
+                  href={`/insights/${insight.slug}`}
                   className="group bg-white p-8 rounded shadow-sm hover:shadow-xl transition-all duration-300"
                 >
                   <span className="text-xs font-bold text-secondary uppercase tracking-widest mb-4 block">
@@ -125,7 +129,7 @@ export default async function SingleInsightPage({
                     <span>•</span>
                     <span>{`${insight.read_time} minutes`}</span>
                   </div>
-                </a>
+                </Link>
               ))}
             </div>
           ) : (
@@ -147,11 +151,12 @@ export default async function SingleInsightPage({
 export async function generateMetadata({
   params,
 }: {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
 
   const insight = await getSingleInsight(slug);
+  if (!insight || !insight.published) notFound();
 
   return {
     title: insight.title,

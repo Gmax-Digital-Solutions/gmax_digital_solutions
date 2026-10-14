@@ -4,6 +4,7 @@
 import React from "react";
 import Link from "next/link";
 import { trackEvent } from "@/lib/analytics/posthog";
+import { DISCOVERY_CALL_URL } from "@/lib/site-config";
 
 const ContactHero: React.FC = () => {
   return (
@@ -11,34 +12,34 @@ const ContactHero: React.FC = () => {
       <div className="max-w-7xl mx-auto relative z-10">
         <div className="max-w-3xl">
           <span className="inline-block px-3 py-1 mb-6 text-[10px] uppercase tracking-[0.2em] font-bold bg-surface-container text-primary border-l-2 border-primary">
-            Get Your Free Audit
+            Shopify CRO consultation
           </span>
 
           <h1 className="text-5xl md:text-7xl font-extrabold text-on-surface tracking-tighter leading-[1.05] mb-8">
-            See where your store ranks on Google and AI search
+            Fix the conversion leaks in your store
           </h1>
 
           <p className="text-xl text-on-surface-variant leading-relaxed mb-10 max-w-2xl font-light">
-            Get a free AI Search Visibility Audit that shows your Google
-            ranking, whether you appear in ChatGPT and Perplexity, and 3
-            actionable fixes for the next 90 days.
+            We review the buying journey, identify where customers are dropping
+            off, and help you prioritise the conversion fixes that matter most
+            for your Shopify store.
           </p>
 
           <div className="flex flex-wrap gap-4">
             <Link
-              href="https://calendly.com/hello-gmaxdigitals/strategic-discovery-call"
+              href={DISCOVERY_CALL_URL}
               target="_blank"
               rel="noopener noreferrer"
               onClick={() =>
                 trackEvent("call_btn_clicked", {
                   location: "contact_hero",
                   source: "contact_section",
-                  label: "audit_btn",
+                  label: "book_discovery_call",
                 })
               }
               className="bg-primary text-white px-8 py-4 font-bold rounded shadow-sm hover:bg-primary-container transition-all active:scale-95 flex items-center gap-2"
             >
-              Start Your Free AI Search Audit
+              Book a Discovery Call
               <span className="material-symbols-outlined text-sm">
                 arrow_forward
               </span>

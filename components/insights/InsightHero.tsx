@@ -31,7 +31,7 @@ const InsightHero = () => {
 
           <div className="flex flex-wrap gap-4">
             <Link
-              href="contact#proposal"
+              href="/contact#proposal"
               onClick={() =>
                 trackEvent("proposal_btn_clicked", {
                   location: "insigh_hero",
@@ -61,7 +61,7 @@ const InsightHero = () => {
 
           <div className="absolute -bottom-6 -left-6 bg-white p-6 shadow-xl rounded-xl max-w-[220px]">
             <p className="text-sm font-medium italic text-on-surface">
-              "Strategy becomes powerful when clarity removes noise."
+              &quot;Strategy becomes powerful when clarity removes noise.&quot;
             </p>
           </div>
         </div>

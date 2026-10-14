@@ -6,7 +6,7 @@ export default function OurPerspective() {
           {/* Left Column */}
           <div className="md:w-1/3">
             <h2 className="sticky top-32 text-4xl font-bold tracking-tight">
-              What we believe about e-commerce visibility
+              What we believe about e-commerce conversion
             </h2>
           </div>
 
@@ -14,50 +14,47 @@ export default function OurPerspective() {
           <div className="space-y-16 md:w-2/3">
             <div className="border-l-4 border-primary pl-10">
               <h4 className="mb-4 text-3xl font-bold">
-                Organic visibility beats paid ads.
+                More traffic cannot fix every problem.
               </h4>
 
               <p className="text-lg text-on-surface-variant">
-                Every pound you spend on ads disappears when you stop paying.
-                Rankings and AI visibility are assets that keep earning you
-                revenue year after year.
+                When customers struggle to understand a product or complete a
+                purchase, increasing acquisition can simply send more people
+                into the same friction.
               </p>
             </div>
 
             <div className="border-l-4 border-primary pl-10">
               <h4 className="mb-4 text-3xl font-bold">
-                AI search is already here.
+                The customer experience is the conversion funnel.
               </h4>
 
               <p className="text-lg text-on-surface-variant">
-                ChatGPT, Perplexity, and Gemini are where customers research
-                before they buy. If you're not appearing there, your competitors
-                are capturing your revenue.
+                Product clarity, mobile usability, trust, cart confidence, and
+                checkout all shape whether a visitor feels ready to buy.
               </p>
             </div>
 
             <div className="border-l-4 border-primary pl-10">
               <h4 className="mb-4 text-3xl font-bold">
-                Rankings don't happen on our schedule.
+                Recommendations should be grounded in evidence.
               </h4>
 
               <p className="text-lg text-on-surface-variant">
-                We won't promise you a date Google and ChatGPT don't
-                control. What we'll promise is written acceptance criteria
-                for every stage, agreed before we start, and a fee that
-                waits until you've signed off that stage as satisfied.
+                We look for specific points of friction and prioritise them by
+                customer impact and commercial relevance, rather than proposing
+                changes for their own sake.
               </p>
             </div>
 
             <div className="border-l-4 border-primary pl-10">
               <h4 className="mb-4 text-3xl font-bold">
-                Visibility without conversion is waste.
+                Focus beats unnecessary complexity.
               </h4>
 
               <p className="text-lg text-on-surface-variant">
-                Traffic is only valuable if your store converts. We optimize
-                both: get customers to you AND make sure your site closes the
-                sale.
+                The right improvements should make buying clearer and easier
+                without making the store feel generic or over-engineered.
               </p>
             </div>
           </div>

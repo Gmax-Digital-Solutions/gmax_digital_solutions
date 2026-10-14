@@ -62,55 +62,58 @@ npm install react-hook-form zod @hookform/resolvers
 Blog Engine
 npm install contentlayer next-contentlayer
 
+## Admin Authentication
 
+Admin routes fail closed unless all three server-side environment variables are configured: `NEXTAUTH_SECRET`, `ADMIN_EMAIL`, and `ADMIN_PASSWORD_HASH`.
 
+`ADMIN_PASSWORD_HASH` uses the format `scrypt$<32 hexadecimal salt characters>$<128 hexadecimal derived-key characters>`. Generate a random 16-byte salt and derive a 64-byte key with Node.js scrypt using `N=16384`, `r=8`, and `p=1`. Never commit these values or use a default admin password. Configure them only through a local or deployment secret manager.
 
 App Structure:
 src/
 │
 ├── app/
-│   ├── (marketing)/
-│   │   ├── page.tsx
-│   │   ├── about/
-│   │   ├── services/
-│   │   ├── insights/
-│   │   ├── case-studies/
-│   │   ├── process/
-│   │   ├── faq/
-│   │   ├── contact/
-│   │   └── blog/
-│   │       └── [slug]/
-│   │
-│   ├── api/
-│   │   ├── contact/
-│   │   └── analytics/
-│   │
-│   ├── layout.tsx
-│   └── globals.css
+│ ├── (marketing)/
+│ │ ├── page.tsx
+│ │ ├── about/
+│ │ ├── services/
+│ │ ├── insights/
+│ │ ├── case-studies/
+│ │ ├── process/
+│ │ ├── faq/
+│ │ ├── contact/
+│ │ └── blog/
+│ │ └── [slug]/
+│ │
+│ ├── api/
+│ │ ├── contact/
+│ │ └── analytics/
+│ │
+│ ├── layout.tsx
+│ └── globals.css
 │
 ├── components/
-│   ├── layout/
-│   ├── sections/
-│   ├── ui/
-│   ├── animations/
-│   ├── forms/
-│   └── blog/
+│ ├── layout/
+│ ├── sections/
+│ ├── ui/
+│ ├── animations/
+│ ├── forms/
+│ └── blog/
 │
 ├── lib/
-│   ├── seo/
-│   ├── analytics/
-│   ├── utils/
-│   ├── constants/
-│   └── validations/
+│ ├── seo/
+│ ├── analytics/
+│ ├── utils/
+│ ├── constants/
+│ └── validations/
 │
 ├── content/
-│   └── blog/
+│ └── blog/
 │
 ├── hooks/
 │
 ├── public/
-│   ├── images/
-│   ├── icons/
-│   └── og/
+│ ├── images/
+│ ├── icons/
+│ └── og/
 │
 └── types/

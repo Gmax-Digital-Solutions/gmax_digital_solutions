@@ -4,6 +4,7 @@ import Image from "next/image";
 import Beauty from "@/public/images/BeautyProfile.jpg";
 import Link from "next/link";
 import { trackEvent } from "@/lib/analytics/posthog";
+import { DISCOVERY_CALL_URL } from "@/lib/site-config";
 
 const CtaClose = () => {
   return (
@@ -17,13 +18,13 @@ const CtaClose = () => {
             </h2>
 
             <p className="text-lg text-on-surface-variant leading-relaxed mb-8 max-w-xl">
-              A short conversation designed to uncover what matters most right
-              now — whether that means improving trust, refining positioning, or
-              clarifying your digital direction.
+              A focused conversation about your Shopify store, the points where
+              customers may be hesitating, and which conversion improvements are
+              worth prioritising.
             </p>
 
             <Link
-              href="https://calendly.com/hello-gmaxdigitals/strategic-discovery-call"
+              href={DISCOVERY_CALL_URL}
               target="_blank"
               rel="noopener noreferrer"
               onClick={() =>

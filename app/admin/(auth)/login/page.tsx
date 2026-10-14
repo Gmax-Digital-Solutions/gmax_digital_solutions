@@ -1,14 +1,16 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { signIn } from "next-auth/react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { LoginSchema, loginSchema } from "@/lib/validations/login-schema";
 
 export default function LoginPage() {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+  const router = useRouter();
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [authError, setAuthError] = useState<string | null>(null);
 
   const {
     register,
@@ -19,14 +21,29 @@ export default function LoginPage() {
   });
 
   const onSubmit = async (data: LoginSchema) => {
-    await signIn("credentials", {
-      email: data.email,
-      password: data.password,
-      callbackUrl: "/admin",
-    });
+    setIsSubmitting(true);
+    setAuthError(null);
+    try {
+      const result = await signIn("credentials", {
+        email: data.email,
+        password: data.password,
+        redirect: false,
+      });
+
+      if (!result || result.error) {
+        setAuthError("Invalid email or password.");
+        return;
+      }
+
+      router.push("/admin");
+      router.refresh();
+    } catch {
+      setAuthError("Sign in failed. Please try again.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
-  const isSubmitting = false; // You can manage this state as needed
   return (
     <div className="bg-surface text-on-surface min-h-screen flex items-center justify-center p-6">
       <main className="w-full max-w-[1200px] grid grid-cols-1 lg:grid-cols-12 overflow-hidden bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant/10">
@@ -71,18 +88,26 @@ export default function LoginPage() {
             </header>
 
             <form className="space-y-8" onSubmit={handleSubmit(onSubmit)}>
+              {authError && (
+                <p role="alert" className="text-secondary text-sm">
+                  {authError}
+                </p>
+              )}
               <div>
-                <label className="block text-xs font-bold uppercase mb-2">
+                <label
+                  htmlFor="admin-email"
+                  className="block text-xs font-bold uppercase mb-2"
+                >
                   Corporate Email
                 </label>
 
                 <input
+                  id="admin-email"
                   {...register("email")}
                   type="email"
+                  autoComplete="username"
                   placeholder="name@gmaxdigital.com"
                   className="w-full border-b-2 border-surface-container pb-3 bg-transparent focus:outline-none focus:border-primary"
-                  // value={email}
-                  // onChange={(e) => setEmail(e.target.value)}
                 />
                 {errors.email && (
                   <p className="text-secondary text-xs mt-1">
@@ -92,15 +117,18 @@ export default function LoginPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-bold uppercase mb-2">
+                <label
+                  htmlFor="admin-password"
+                  className="block text-xs font-bold uppercase mb-2"
+                >
                   Access Key
                 </label>
 
                 <input
+                  id="admin-password"
                   {...register("password")}
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
                   type="password"
+                  autoComplete="current-password"
                   placeholder="••••••••"
                   className="w-full border-b-2 border-surface-container pb-3 bg-transparent focus:outline-none focus:border-primary"
                 />

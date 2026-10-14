@@ -2,7 +2,6 @@ import { NextResponse } from "next/server";
 import { newsletterSchema } from "@/lib/validations/newsletter-schema";
 import { supabaseServer } from "@/lib/supabase/server";
 import { Resend } from "resend";
-import { identifyServerUser } from "@/lib/analytics/posthog-server";
 
 const resend = new Resend(process.env.NEXT_PUBLIC_RESEND_KEY);
 
@@ -18,7 +17,7 @@ export async function POST(req: Request) {
     if (!result.success) {
       return NextResponse.json(
         { message: "Invalid email address" },
-        { status: 400 },
+        { status: 409 },
       );
     }
 
@@ -45,34 +44,72 @@ export async function POST(req: Request) {
     // =========================
     // 1. SEND TEARDOWN EMAIL
     // =========================
-    await resend.emails.send({
-      from: "Gmax Digital <hello@gmaxdigitals.com>",
-      to: [email],
-      subject: "Your 15-Point Self-Teardown is ready",
-      html: getEmailTemplate({ first_name, playbookUrl: PLAYBOOK_URL }),
-    });
+    let emailSent = false;
+    try {
+      const { error: deliveryError } = await resend.emails.send({
+        from: "Gmax Digital <hello@gmaxdigitals.com>",
+        to: [email],
+        subject: "Your 15-Point Self-Teardown is ready",
+        html: getEmailTemplate({ first_name, playbookUrl: PLAYBOOK_URL }),
+      });
+      emailSent = !deliveryError;
+      if (deliveryError) {
+        console.error("Newsletter delivery failed", {
+          name: deliveryError.name,
+        });
+      }
+    } catch (deliveryError) {
+      console.error("Newsletter delivery request failed", {
+        name:
+          deliveryError instanceof Error ? deliveryError.name : "UnknownError",
+      });
+    }
 
-    await identifyServerUser(email, {
-      email,
-      first_name,
-      form: "newsletter_form",
-    });
+    if (!emailSent) {
+      return NextResponse.json(
+        {
+          success: true,
+          subscriptionSaved: true,
+          emailSent: false,
+          message:
+            "You are subscribed, but we could not deliver the teardown email. Please contact us for the download.",
+        },
+        { status: 202 },
+      );
+    }
 
     // =========================
     // 2. INTERNAL NOTIFICATION
     // =========================
-    await resend.emails.send({
-      from: "Gmax Digital <noreply@gmaxdigitals.com>",
-      to: ["hello@gmaxdigitals.com"],
-      subject: "New Newsletter Subscriber",
-      html: `
+    try {
+      const { error: notificationError } = await resend.emails.send({
+        from: "Gmax Digital <noreply@gmaxdigitals.com>",
+        to: ["hello@gmaxdigitals.com"],
+        subject: "New Newsletter Subscriber",
+        html: `
         <h3>New Subscriber</h3>
-        <p><strong>Name:</strong> ${first_name || "N/A"}</p>
-        <p><strong>Email:</strong> ${email}</p>
+        <p><strong>Name:</strong> ${escapeHtml(first_name || "N/A")}</p>
+        <p><strong>Email:</strong> ${escapeHtml(email)}</p>
       `,
-    });
+      });
+      if (notificationError) {
+        console.error("Newsletter notification failed", {
+          name: notificationError.name,
+        });
+      }
+    } catch (notificationError) {
+      console.error("Newsletter notification request failed", {
+        name:
+          notificationError instanceof Error
+            ? notificationError.name
+            : "UnknownError",
+      });
+    }
 
     return NextResponse.json({
+      success: true,
+      subscriptionSaved: true,
+      emailSent: true,
       message: "Successfully subscribed. Check your email.",
     });
   } catch (error) {
@@ -108,7 +145,7 @@ const getEmailTemplate = ({
 
       <!-- Body -->
       <p style="color:#a1a1aa;font-size:16px;line-height:1.6;">
-        ${first_name ? `Hey ${first_name},` : "Hey,"}
+        ${first_name ? `Hey ${escapeHtml(first_name)},` : "Hey,"}
         <br/><br/>
         You're in.
         <br/><br/>
@@ -117,7 +154,7 @@ const getEmailTemplate = ({
 
       <!-- CTA -->
       <div style="margin:32px 0;">
-        <a href="${playbookUrl}"
+        <a href="${escapeHtml(playbookUrl)}"
            style="
              background:#585DE1;
              color:#ffffff;
@@ -153,3 +190,16 @@ const getEmailTemplate = ({
   </div>
   `;
 };
+
+function escapeHtml(value: string) {
+  return value.replace(/[&<>"']/g, (character) => {
+    const entities: Record<string, string> = {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;",
+    };
+    return entities[character];
+  });
+}

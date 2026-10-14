@@ -4,8 +4,16 @@ import BorderGlow from "../BorderGlow";
 import { useNewsletter } from "@/hooks/useNewsletter";
 
 const Footer = () => {
-  const { formData, setFormData, errors, handleSubmit, submitted, loading } =
-    useNewsletter();
+  const {
+    formData,
+    setFormData,
+    errors,
+    handleSubmit,
+    submitted,
+    submittedMessage,
+    submissionWarning,
+    loading,
+  } = useNewsletter();
 
   return (
     <footer className="bg-[#241E20] text-white w-full relative">
@@ -16,7 +24,7 @@ const Footer = () => {
           </div>
           <p className="text-white/40 max-w-xs text-sm font-inter leading-relaxed">
             The e-commerce agency that gets paid last. Web builds, CRO, and
-            search visibility for UK brands — you pay our fee when you're
+            search visibility for UK brands — you pay our fee when you&apos;re
             satisfied, not before.
           </p>
         </div>
@@ -69,67 +77,69 @@ const Footer = () => {
           </div>
         </div>
         <div id="newsletter">
-        <BorderGlow
-          edgeSensitivity={30}
-          glowColor="40 80 80"
-          backgroundColor="#060010"
-          borderRadius={28}
-          glowRadius={40}
-          glowIntensity={1}
-          coneSpread={25}
-          animated={false}
-          colors={["#484dd1", "#ba1a1a", "#38bdf8"]}
-        >
-          {/* footer newsletter */}
-          <form
-            onSubmit={handleSubmit}
-            className="w-full max-w-sm px-8 py-12 rounded-xl"
+          <BorderGlow
+            edgeSensitivity={30}
+            glowColor="40 80 80"
+            backgroundColor="#060010"
+            borderRadius={28}
+            glowRadius={40}
+            glowIntensity={1}
+            coneSpread={25}
+            animated={false}
+            colors={["#484dd1", "#ba1a1a", "#38bdf8"]}
           >
-            <h3 className="text-xl font-black text-white mb-3">
-              Find where your site leaks sales.
-            </h3>
-            {submitted && (
-              <div className="text-green-800 px-4 py-3 rounded mb-4">
-                Successfully subscribed to the newsletter!
-              </div>
-            )}
-            {errors.api && (
-              <div className="bg-red-100 text-red-800 px-4 py-3 rounded mb-4">
-                {errors.api[0]}
-              </div>
-            )}
-            <p className="text-white/70 text-sm leading-relaxed mb-6 font-inter">
-              Get the free 15-Point Self-Teardown: twenty minutes, your phone,
-              and an honest score. No spam — just the checklist and the
-              occasional idea worth your time.
-            </p>
-            <input
-              type="text"
-              placeholder="Enter your first name (optional)"
-              onChange={(e) =>
-                setFormData({ ...formData, first_name: e.target.value })
-              }
-              value={formData.first_name || ""}
-              className="w-full px-4 py-3 rounded-lg text-sm bg-white/10 text-white placeholder-white/40 border border-white/20 focus:border-[#F84343] focus:outline-none transition-colors mb-3"
-            />
-            <input
-              type="email"
-              placeholder="Enter your email"
-              onChange={(e) =>
-                setFormData({ ...formData, email: e.target.value })
-              }
-              value={formData.email}
-              className="w-full px-4 py-3 rounded-lg text-sm bg-white/10 text-white placeholder-white/40 border border-white/20 focus:border-[#F84343] focus:outline-none transition-colors mb-3"
-            />
-            <button
-              type="submit"
-              disabled={loading}
-              className="w-full bg-[#F84343] text-white px-4 py-3 rounded-lg text-sm font-bold hover:bg-[#F84343]/90 transition-colors"
+            {/* footer newsletter */}
+            <form
+              onSubmit={handleSubmit}
+              className="w-full max-w-sm px-8 py-12 rounded-xl"
             >
-              {loading ? "Subscribing..." : "Subscribe"}
-            </button>
-          </form>
-        </BorderGlow>
+              <h3 className="text-xl font-black text-white mb-3">
+                Find where your site leaks sales.
+              </h3>
+              {submitted && (
+                <div
+                  className={`${submissionWarning ? "text-amber-300" : "text-green-300"} px-4 py-3 rounded mb-4`}
+                >
+                  {submittedMessage}
+                </div>
+              )}
+              {errors.api && (
+                <div className="bg-red-100 text-red-800 px-4 py-3 rounded mb-4">
+                  {errors.api[0]}
+                </div>
+              )}
+              <p className="text-white/70 text-sm leading-relaxed mb-6 font-inter">
+                Get the free 15-Point Self-Teardown: twenty minutes, your phone,
+                and an honest score. No spam — just the checklist and the
+                occasional idea worth your time.
+              </p>
+              <input
+                type="text"
+                placeholder="Enter your first name (optional)"
+                onChange={(e) =>
+                  setFormData({ ...formData, first_name: e.target.value })
+                }
+                value={formData.first_name || ""}
+                className="w-full px-4 py-3 rounded-lg text-sm bg-white/10 text-white placeholder-white/40 border border-white/20 focus:border-[#F84343] focus:outline-none transition-colors mb-3"
+              />
+              <input
+                type="email"
+                placeholder="Enter your email"
+                onChange={(e) =>
+                  setFormData({ ...formData, email: e.target.value })
+                }
+                value={formData.email}
+                className="w-full px-4 py-3 rounded-lg text-sm bg-white/10 text-white placeholder-white/40 border border-white/20 focus:border-[#F84343] focus:outline-none transition-colors mb-3"
+              />
+              <button
+                type="submit"
+                disabled={loading}
+                className="w-full bg-[#F84343] text-white px-4 py-3 rounded-lg text-sm font-bold hover:bg-[#F84343]/90 transition-colors"
+              >
+                {loading ? "Subscribing..." : "Subscribe"}
+              </button>
+            </form>
+          </BorderGlow>
         </div>
       </div>
       <div className="border-t border-white/5 px-8 py-8 max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">

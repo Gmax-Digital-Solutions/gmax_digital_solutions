@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useAuditStore } from "@/lib/audit/auditStore";
+import { DISCOVERY_CALL_URL } from "@/lib/site-config";
 
 const NAV_ITEMS = [
   { label: "Executive Summary", id: "executive-summary" },
@@ -30,6 +31,7 @@ export default function ResultsPage() {
   const [emailLoading, setEmailLoading] = useState(false);
   const [emailError, setEmailError] = useState("");
   const [showToast, setShowToast] = useState(false);
+  const emailRequestId = useRef<string | null>(null);
 
   const sectionRefs = useRef<Record<SectionId, HTMLElement | null>>({
     "executive-summary": null,
@@ -49,6 +51,7 @@ export default function ResultsPage() {
     const duration = 900;
     const increment = end / (duration / 16);
     let start = 0;
+    const mountedFrame = requestAnimationFrame(() => setMounted(true));
     const counter = setInterval(() => {
       start += increment;
       if (start >= end) {
@@ -56,8 +59,10 @@ export default function ResultsPage() {
         clearInterval(counter);
       } else setDisplayScore(Math.floor(start));
     }, 16);
-    setMounted(true);
-    return () => clearInterval(counter);
+    return () => {
+      cancelAnimationFrame(mountedFrame);
+      clearInterval(counter);
+    };
   }, [result]);
 
   // Competitor score counter
@@ -105,24 +110,39 @@ export default function ResultsPage() {
 
   /* ── Email submit ── */
   const handleEmailSubmit = async () => {
+    if (emailLoading) return;
     if (!email.match(/^[^\s@]+@[^\s@]+\.[^\s@]+$/)) {
       setEmailError("Please enter a valid email address.");
       return;
     }
     setEmailError("");
     setEmailLoading(true);
+    emailRequestId.current ??= crypto.randomUUID();
 
     try {
-      await fetch("/api/audit/send-email", {
+      const response = await fetch("/api/audit/send-email", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          "Idempotency-Key": emailRequestId.current,
+        },
         body: JSON.stringify({ email, result, answers }),
       });
+
+      const data = await response.json();
+      if (!response.ok) {
+        setEmailError(
+          data.error || "We could not send your report. Please retry.",
+        );
+        return;
+      }
+
+      emailRequestId.current = null;
       setEmailSubmitted(true);
       setShowToast(true);
       setTimeout(() => setShowToast(false), 4000);
     } catch {
-      setEmailError("Something went wrong. Please try again.");
+      setEmailError("We could not confirm delivery. Please retry safely.");
     } finally {
       setEmailLoading(false);
     }
@@ -275,7 +295,7 @@ export default function ResultsPage() {
               </button>
             )}
             <a
-              href="https://calendly.com/hello-gmaxdigitals/30min"
+              href={DISCOVERY_CALL_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="w-full py-3 bg-[#585DE1] text-white text-xs uppercase font-bold tracking-widest hover:opacity-90 transition rounded-lg inline-flex items-center justify-center"
@@ -362,7 +382,7 @@ export default function ResultsPage() {
                 {strengths.length > 0 && (
                   <div className="mt-8">
                     <h3 className="text-[10px] uppercase tracking-widest text-[#585DE1] mb-3 font-bold">
-                      What's Working
+                      What&apos;s Working
                     </h3>
                     <ul className="space-y-2.5">
                       {strengths.map((item, i) => (
@@ -449,6 +469,9 @@ export default function ResultsPage() {
                       type="email"
                       value={email}
                       onChange={(e) => {
+                        if (e.target.value !== email) {
+                          emailRequestId.current = null;
+                        }
                         setEmail(e.target.value);
                         setEmailError("");
                       }}
@@ -772,12 +795,12 @@ export default function ResultsPage() {
                     Turn this audit into growth.
                   </h2>
                   <p className="text-gray-500 max-w-sm mx-auto text-sm leading-relaxed">
-                    Book a 60-minute strategy session and we'll build your AI
-                    visibility roadmap from scratch.
+                    Book a 60-minute strategy session and we&apos;ll build your
+                    AI visibility roadmap from scratch.
                   </p>
                   <div className="flex justify-center gap-3 flex-wrap">
                     <a
-                      href="https://calendly.com/hello-gmaxdigitals/strategic-discovery-call"
+                      href={DISCOVERY_CALL_URL}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="px-7 py-3.5 bg-[#585DE1] text-white font-bold text-sm shadow-lg hover:scale-[1.02] active:scale-95 transition rounded-xl"
@@ -785,7 +808,7 @@ export default function ResultsPage() {
                       Request Strategy Session
                     </a>
                     <a
-                      href="https://calendly.com/hello-gmaxdigitals/strategic-discovery-call"
+                      href={DISCOVERY_CALL_URL}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="px-7 py-3.5 border text-sm hover:bg-gray-50 transition rounded-xl font-semibold"

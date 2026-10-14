@@ -2,14 +2,14 @@
 
 import React, { useState, useEffect } from "react";
 import { contactSchema } from "@/lib/validations/contact-schema";
-import { identifyUser, trackEvent } from "@/lib/analytics/posthog";
+import { trackEvent } from "@/lib/analytics/posthog";
 
 const ContactFullSection: React.FC = () => {
   const [formData, setFormData] = useState({
     fullName: "",
     email: "",
     company: "",
-    helpWith: "Strategic Consultation",
+    helpWith: "Conversion Fix Sprint",
     message: "",
   });
 
@@ -77,24 +77,13 @@ const ContactFullSection: React.FC = () => {
         return;
       }
 
-      console.log(data);
-
       setSubmitted(true);
-
-      identifyUser(formData.email, {
-        full_name: formData.fullName,
-        email: formData.email,
-        company: formData.company,
-        help_with: formData.helpWith,
-        message: formData.message,
-        form: "contact_page",
-      });
 
       setFormData({
         fullName: "",
         email: "",
         company: "",
-        helpWith: "Strategic Consultation",
+        helpWith: "Conversion Fix Sprint",
         message: "",
       });
 
@@ -291,10 +280,11 @@ const ContactFullSection: React.FC = () => {
                   onChange={handleChange}
                   className="w-full bg-transparent border-b-2 border-surface-container py-4 focus:outline-none focus:border-primary transition-colors text-on-surface appearance-none"
                 >
-                  <option>Search Engine Optimization</option>
-                  <option>AI Search Visibility</option>
-                  <option>Content Strategy</option>
-                  <option>Strategic Consultation</option>
+                  <option>Conversion Fix Sprint</option>
+                  <option>Product page improvements</option>
+                  <option>Mobile shopping experience</option>
+                  <option>Cart or checkout friction</option>
+                  <option>Other Shopify conversion issue</option>
                 </select>
 
                 {errors.helpWith && (
