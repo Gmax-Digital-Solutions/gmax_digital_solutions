@@ -48,6 +48,7 @@ export async function POST(req: Request) {
     await resend.emails.send({
       from: "Gmax Digital <hello@gmaxdigitals.com>",
       to: ["hello@gmaxdigitals.com"],
+      replyTo: email,
       subject: "New Contact Form Submission",
       html: `
         <h2>New Inquiry</h2>
